@@ -11,8 +11,19 @@ const input=JSON.parse(readFileSync(0,'utf8'));
 const creds=input.credentials??{},config=input.config;
 let school,fetchH5;
 const identity=(profile,user)=>({name:String(profile.realName??profile.userRealName??profile.userName??profile.user_name??profile.xm??profile.name??profile.stu_name??profile.username??profile.userId??user),studentId:String(user)});
+const schoolOperations=['jw_fetch','lab_fetch','jw_login','lab_login'];
 let temp;
 function fail(code){throw Object.assign(new Error(code),{code});}
+function teachingProfile(config,school){
+ const profile=jwProfile(JSON.parse(readFileSync(join(base,'jw-request.json'),'utf8')),school);
+ const year=String(config.term).split('-')[0],semester=String(config.jw_semester_code);
+ if(!/^\d{4}$/.test(year)||!/^\d{1,2}$/.test(semester))fail('INVALID_TERM_PROFILE');
+ profile.form.xnm=profile.periodsForm.xnm=year;
+ profile.form.xqm=profile.periodsForm.xqm=semester;
+ profile.calendarTerm=config.term;
+ profile.maxWeekNumber=config.maxWeekNumber;
+ return profile;
+}
 async function h5(path,body){
  requireEndpoints(school,['app_h5_base']);
  const response=await (fetchH5??=schoolFetch(school,[school.app_h5_base]))(endpoint(school.app_h5_base,'/service/schedule/'+path),{method:'POST',headers:{'Content-Type':'application/json',token:creds.token},body:JSON.stringify(body),redirect:'manual',signal:AbortSignal.timeout(20000)});
@@ -40,16 +51,17 @@ try{
   }
   if(!rows.length)fail('EMPTY_TIMETABLE');
   result={snapshot:{xnxq:meta.xnxq,beginDate:meta.beginDate,endDate:meta.endDate,maxWeekNumber:maximum,rows,sourceAdapter:'app-h5',fetchedAt:new Date().toISOString()},identity:creds.app_identity??identity(meta,creds.student_id)};
- }else if(['jw_fetch','lab_fetch','jw_login','lab_login'].includes(input.operation)){
+ }else if(schoolOperations.includes(input.operation)&&!school.custom&&process.env.KOMA_SDUT_VPN_BROWSER){
+  const {fetchSdutVpn}=await import('./scripts/sdut-vpn.mjs');
+  const vpnConfig=input.operation.startsWith('jw_')?{...config,jwProfile:teachingProfile(config,school)}:config;
+  result={payload:await fetchSdutVpn(process.env.KOMA_SDUT_VPN_BROWSER,input.operation,creds,vpnConfig)};
+ }else if(schoolOperations.includes(input.operation)){
   temp=mkdtempSync(join(tmpdir(),'komama-'));const output=join(temp,'response.json'),configPath=join(temp,'config.json');
   writeFileSync(configPath,JSON.stringify(config));
   let script,args,extra;
   if(input.operation.startsWith('jw_')){
    if(!creds.jw_password||!creds.student_id)fail('CREDENTIALS_MISSING');
-   const profile=jwProfile(JSON.parse(readFileSync(join(base,'jw-request.json'),'utf8')),school);
-   const year=String(config.term).split('-')[0];if(!/^\d{4}$/.test(year)||!/^\d{1,2}$/.test(String(config.jw_semester_code)))fail('INVALID_TERM_PROFILE');
-   profile.form.xnm=profile.periodsForm.xnm=year;profile.form.xqm=profile.periodsForm.xqm=String(config.jw_semester_code);
-   profile.calendarTerm=config.term;profile.maxWeekNumber=config.maxWeekNumber;
+   const profile=teachingProfile(config,school);
    const path=join(temp,'jw-request.json');writeFileSync(path,JSON.stringify(profile));
    script='fetch-jw-password.mjs';args=['--request-config',path];extra={JW_USER:creds.student_id,JW_PASS:creds.jw_password};
   }else{

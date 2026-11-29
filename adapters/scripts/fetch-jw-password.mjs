@@ -37,7 +37,8 @@ try{
  if(!process.argv.includes('--allow-password-login'))throw Error('EXPLICIT_PASSWORD_LOGIN_FLAG_REQUIRED');
  const profile=JSON.parse(readFileSync(arg('--request-config','jw-request.json'),'utf8'));validateProfile(profile);
  origin=profile.origin;loginPath=(profile.contextPath??'/jwglxt')+'/xtgl/login_slogin.html';
- fetchSchool=schoolFetch(schoolProfile(profile.school_config),[origin]);
+ const school=schoolProfile(profile.school_config);
+ fetchSchool=schoolFetch(school,[origin]);
  const user=process.env.JW_USER,password=process.env.JW_PASS;if(!user||!password)throw Error('CREDENTIALS_MISSING');
  const page=await request(loginPath);if(page.res.status!==200)throw Error('LOGIN_PAGE_FAILED');stopOnVerification(page.text);
  const csrf=field(page.text,'csrftoken');if(!csrf)throw Error('CSRF_FIELD_MISSING');
@@ -45,8 +46,11 @@ try{
  const prefix=profile.contextPath??'/jwglxt';
  const pub=json(await request(prefix+'/xtgl/login_getPublicKey.html?time='+Date.now()));
  if(!pub.modulus||!pub.exponent)throw Error('PUBLIC_KEY_MISSING');
- const identityCheck=json(await request(prefix+'/xtgl/yhgl_cxXxqrCheck.html','POST',new URLSearchParams({yhm:user}).toString()));
- if(identityCheck!==false)throw Error('ADDITIONAL_IDENTITY_CONFIRMATION_REQUIRED');
+ // SDUT's current password form no longer calls this authenticated route before login.
+ if(school.custom){
+  const identityCheck=json(await request(prefix+'/xtgl/yhgl_cxXxqrCheck.html','POST',new URLSearchParams({yhm:user}).toString()));
+  if(identityCheck!==false)throw Error('ADDITIONAL_IDENTITY_CONFIRMATION_REQUIRED');
+ }
  if(field(page.text,'mmsrddcshkzfs')==='1'){
   const state=json(await request(prefix+'/xtgl/login_cxDlxgxx.html','POST',new URLSearchParams({yhm:user}).toString()));
   if(String(state)==='0')throw Error('USER_NOT_FOUND');

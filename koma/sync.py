@@ -6,6 +6,7 @@ import subprocess
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 from .core import ROOT, now, later, json_text
 
@@ -21,6 +22,8 @@ MESSAGES={
  'SCHOOL_CONFIG_INVALID':'自定义学校地址或接口参数格式无效',
  'SCHOOL_ADDRESS_NOT_PUBLIC':'学校域名解析到本机、内网或保留地址，已停止请求',
  'UNEXPECTED_AUTH_ORIGIN':'学校认证跳转到未配置的域名，已停止发送凭据',
+ 'SCHOOL_CERT_EXPIRED':'学校平台的 HTTPS 证书已过期，连接已停止。请等学校更新证书后重试。',
+ 'SCHOOL_CERT_INVALID':'学校平台的 HTTPS 证书校验失败，连接已停止。请核对平台网址或联系学校。',
  'CREDENTIALS_MISSING':'学校账户或对应密码尚未配置',
  'HUMAN_CAPTCHA_REQUIRED':'学校要求人工验证码，请完成学校认证后再同步',
  'HUMAN_VERIFICATION_REQUIRED':'教务系统要求人工验证码',
@@ -45,11 +48,18 @@ class SourceError(Exception):
     def __init__(self,code,message=None):self.code=code;super().__init__(message or MESSAGES.get(code,'学校认证或接口格式发生变化，已保留最近成功课表'))
 
 class Bridge:
-    def __init__(self,node=None):self.node=node or os.getenv('NODE_BIN') or shutil.which('node')
+    def __init__(self,node=None):
+        self.node=node or os.getenv('NODE_BIN') or shutil.which('node')
+        self._vpn_lock=threading.Lock()
+
     def call(self,operation,credentials,config):
         if not self.node:raise SourceError('NODE_RUNTIME_UNAVAILABLE')
+        uses_vpn=(bool(os.getenv('KOMA_SDUT_VPN_BROWSER')) and config.get('school_profile')!='custom'
+                  and operation in ('jw_fetch','jw_login','lab_fetch','lab_login'))
         try:
-            result=subprocess.run([self.node,str(ROOT/'adapters/school_bridge.mjs')],input=json_text({'operation':operation,'credentials':credentials,'config':config}),capture_output=True,text=True,encoding='utf-8',timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            # Only one local VPN browser may run at a time, including across different accounts.
+            with (self._vpn_lock if uses_vpn else nullcontext()):
+                result=subprocess.run([self.node,str(ROOT/'adapters/school_bridge.mjs')],input=json_text({'operation':operation,'credentials':credentials,'config':config}),capture_output=True,text=True,encoding='utf-8',timeout=180,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
             payload=json.loads(result.stdout)
             if result.returncode or not payload.get('ok'):raise SourceError(payload.get('code','FETCH_FAILED'))
             return payload
