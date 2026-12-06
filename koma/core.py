@@ -16,7 +16,8 @@ from .school_profiles import prepare_school_config,prepare_clock_config,school_c
 from adapters.scripts.compile_calendar import compile_calendar,reminder_settings
 
 ROOT=Path(__file__).resolve().parents[1]
-KINDS=('teaching','lab','combined')
+SOURCE_KINDS=('teaching','lab','exam')
+KINDS=('teaching','lab','exam','combined')
 DISCLAIMER_VERSION='2026-10-16'
 DISCLAIMER='课间是由安稳开发的非学校官方课表整理工具。仅使用本人有权访问的学校账户；课程、调课、实验安排以学校公布的信息为准。同步可能受认证、网络或接口变化影响，请核对重要安排。本工具不保证日历客户端的刷新时效，也不替代学校通知。保存凭据用于本人授权的同步，可随时删除；请勿向他人分享账户或私密订阅链接。'
 
@@ -57,7 +58,7 @@ class Store:
             CREATE TABLE IF NOT EXISTS avatars(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,image BLOB NOT NULL,version TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS account_recovery(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,questions TEXT NOT NULL,answer_hashes TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS settings(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,secret TEXT NOT NULL,config TEXT NOT NULL,mode TEXT NOT NULL DEFAULT 'auto');
-            CREATE TABLE IF NOT EXISTS sync_state(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,kind TEXT NOT NULL CHECK(kind IN ('teaching','lab')),enabled INTEGER NOT NULL DEFAULT 0,interval_minutes INTEGER NOT NULL DEFAULT 360,next_run TEXT,last_attempt TEXT,last_success TEXT,state TEXT NOT NULL DEFAULT 'idle',active_source TEXT,warning TEXT NOT NULL DEFAULT '',identity_name TEXT NOT NULL DEFAULT '',identity_id TEXT NOT NULL DEFAULT '',PRIMARY KEY(user_id,kind));
+            CREATE TABLE IF NOT EXISTS sync_state(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,kind TEXT NOT NULL CHECK(kind IN ('teaching','lab','exam')),enabled INTEGER NOT NULL DEFAULT 0,interval_minutes INTEGER NOT NULL DEFAULT 360,next_run TEXT,last_attempt TEXT,last_success TEXT,state TEXT NOT NULL DEFAULT 'idle',active_source TEXT,warning TEXT NOT NULL DEFAULT '',identity_name TEXT NOT NULL DEFAULT '',identity_id TEXT NOT NULL DEFAULT '',PRIMARY KEY(user_id,kind));
             CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,csrf TEXT NOT NULL,expires TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS calendars(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,kind TEXT NOT NULL,ics TEXT NOT NULL,etag TEXT NOT NULL,snapshot TEXT NOT NULL,normalized TEXT NOT NULL,metrics TEXT NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(user_id,kind));
             CREATE TABLE IF NOT EXISTS school_sources(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,kind TEXT NOT NULL,term TEXT NOT NULL,snapshot TEXT NOT NULL,normalized TEXT NOT NULL,PRIMARY KEY(user_id,kind,term));
@@ -72,11 +73,27 @@ class Store:
             ''')
             connection.execute("UPDATE sync_state SET state='error',warning='服务重启中断了上次任务；已保留最近成功课表' WHERE state IN ('running','queued')")
             connection.execute("UPDATE platform_checks SET state='error',message='服务重启中断了检查，请重新操作' WHERE state='running'")
+            self._migrate_exam_support(connection)
         from .calendar_layers import migrate_legacy
         migrate_legacy(self)
         self.setup_path=self.directory/'setup-token'
         if not self.has_admin() and not self.setup_path.exists():
             self.setup_path.write_text(secrets.token_urlsafe(24),encoding='utf-8');self.setup_path.chmod(0o600)
+
+    def _migrate_exam_support(self,connection):
+        row=connection.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='sync_state'").fetchone()
+        if row and "'exam'" not in (row['sql'] or ''):
+            connection.execute('''CREATE TABLE sync_state_v2(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,kind TEXT NOT NULL CHECK(kind IN ('teaching','lab','exam')),enabled INTEGER NOT NULL DEFAULT 0,interval_minutes INTEGER NOT NULL DEFAULT 360,next_run TEXT,last_attempt TEXT,last_success TEXT,state TEXT NOT NULL DEFAULT 'idle',active_source TEXT,warning TEXT NOT NULL DEFAULT '',identity_name TEXT NOT NULL DEFAULT '',identity_id TEXT NOT NULL DEFAULT '',PRIMARY KEY(user_id,kind))''')
+            connection.execute('INSERT INTO sync_state_v2 SELECT * FROM sync_state')
+            connection.execute('DROP TABLE sync_state')
+            connection.execute('ALTER TABLE sync_state_v2 RENAME TO sync_state')
+        for user in connection.execute('SELECT id FROM users').fetchall():
+            uid=user['id']
+            for kind in SOURCE_KINDS:
+                connection.execute('INSERT OR IGNORE INTO sync_state(user_id,kind) VALUES(?,?)',(uid,kind))
+            for kind in KINDS:
+                if not connection.execute('SELECT 1 FROM links WHERE user_id=? AND kind=?',(uid,kind)).fetchone():
+                    self._rotate(connection,uid,kind)
 
     @contextmanager
     def db(self):
@@ -109,7 +126,7 @@ class Store:
             except sqlite3.IntegrityError:raise ValueError('用户名已存在') from None
             if recovery_data:c.execute('INSERT INTO account_recovery VALUES(?,?,?)',(identifier,json_text(recovery_data[0]),json_text(recovery_data[1])))
             c.execute('INSERT INTO settings(user_id,secret,config) VALUES(?,?,?)',(identifier,self.encrypt({},identifier),json_text(config)))
-            for kind in ('teaching','lab'):c.execute('INSERT INTO sync_state(user_id,kind) VALUES(?,?)',(identifier,kind))
+            for kind in SOURCE_KINDS:c.execute('INSERT INTO sync_state(user_id,kind) VALUES(?,?)',(identifier,kind))
             for kind in KINDS:self._rotate(c,identifier,kind)
         if role=='admin' and self.setup_path.exists():self.setup_path.unlink()
         return self.user(identifier)
@@ -225,7 +242,7 @@ class Store:
             if field in data:config[field]=data[field]
         reminder_changed=reminder_settings(old['config'])!=reminder_settings(config)
         plans=[]
-        for kind in ('teaching','lab'):
+        for kind in SOURCE_KINDS:
             plan=data.get(kind,{})
             if plan:
                 interval=int(plan.get('interval_minutes',360));enabled=bool(plan.get('enabled',False))
@@ -289,7 +306,7 @@ class Store:
         with self.db() as c:
             row=c.execute('SELECT * FROM calendars WHERE user_id=? AND kind=?',(user_id,kind)).fetchone();return dict(row) if row else None
     def put_calendar(self,user_id,kind,snapshot,normalized,ics,metrics):
-        if kind in ('teaching','lab'):
+        if kind in SOURCE_KINDS:
             from .calendar_layers import publish_school
             return publish_school(self,user_id,kind,snapshot,normalized)
         with self.db() as c:c.execute('INSERT OR REPLACE INTO calendars VALUES(?,?,?,?,?,?,?,?)',(user_id,kind,ics,digest(ics),json_text(snapshot),json_text(normalized),json_text(metrics),now()))
@@ -306,7 +323,7 @@ class Store:
             checks={platform:{} for platform in ('app','jw','lab')}
             for row in c.execute('SELECT platform,action,state,message,checked_at,identity_name,identity_id FROM platform_checks WHERE user_id=?',(user_id,)):checks[row['platform']][row['action']]=dict(row)
         occurrences=[]
-        for kind in ('teaching','lab'):
+        for kind in SOURCE_KINDS:
             cal=self.calendar(user_id,kind)
             if cal:occurrences.extend([{**r,'kind':kind,'occurrenceId':r.get('occurrenceId') or occurrence_id(r)} for r in json.loads(cal['normalized'])['occurrences']])
         occurrences.sort(key=lambda r:(r['startLocal'],r['courseId']))

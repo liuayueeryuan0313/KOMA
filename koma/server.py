@@ -148,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
                 user=self.user();return self.response(200,store.dashboard(user['id'],self.server.public_url))
             if path=='/api/admin/users':
                 self.user(admin=True);return self.response(200,{'users':store.admin_users()})
-            match=re.fullmatch(r'/cal/([A-Za-z0-9_-]{40,64})/(teaching|lab|combined)\.ics',path)
+            match=re.fullmatch(r'/cal/([A-Za-z0-9_-]{40,64})/(teaching|lab|exam|combined)\.ics',path)
             if match:
                 token,kind=match.groups();cal=store.calendar_for_token(token,kind)
                 if not cal:raise APIError(404,'订阅链接不存在、已失效或课表尚未生成')
@@ -224,12 +224,12 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/api/settings' and method=='PUT':
                 if self.server.manager.busy(user['id']):raise APIError(409,'同步进行中，完成后再修改设置')
                 return self.response(200,store.update_settings(user['id'],data))
-            resolution=re.fullmatch(r'/api/occurrences/(teaching|lab)/([a-f0-9]{64})/(restore|keep)',path)
+            resolution=re.fullmatch(r'/api/occurrences/(teaching|lab|exam)/([a-f0-9]{64})/(restore|keep)',path)
             if resolution and method=='POST':
                 if self.server.manager.busy(user['id']):raise APIError(409,'同步进行中，请完成后再修改')
                 resolve_occurrence(store,user['id'],resolution[1],resolution[2],resolution[3],data.get('revision'))
                 return self.response(200,{'ok':True})
-            occurrence_match=re.fullmatch(r'/api/occurrences/(teaching|lab)(?:/([a-f0-9]{64}))?',path)
+            occurrence_match=re.fullmatch(r'/api/occurrences/(teaching|lab|exam)(?:/([a-f0-9]{64}))?',path)
             if occurrence_match and method in ('POST','PUT','DELETE'):
                 kind,identifier=occurrence_match.groups()
                 if (method=='POST' and identifier) or (method in ('PUT','DELETE') and not identifier):raise APIError(400,'课程编辑请求无效')
@@ -240,11 +240,18 @@ class Handler(BaseHTTPRequestHandler):
                 result=save_occurrence(store,user['id'],kind,data,identifier)
                 return self.response(201 if method=='POST' else 200,result)
             if path=='/api/sync' and method=='POST':
-                scope=data.get('scope');kinds=['teaching','lab'] if scope=='all' else [scope]
+                scope=data.get('scope')
+                if scope=='all':
+                    saved=store.settings(user['id'])
+                    with store.db() as c:
+                        exam_plan=c.execute("SELECT enabled FROM sync_state WHERE user_id=? AND kind='exam'",(user['id'],)).fetchone()
+                    include_exam=bool(saved['credentials'].get('jw_password')) or bool(exam_plan and exam_plan['enabled'])
+                    kinds=['teaching','lab','exam'] if include_exam else ['teaching','lab']
+                else:kinds=[scope]
                 initialize=bool(data.get('initialize_app',False))
                 if initialize:raise APIError(400,'App登录仅用于获取token，请使用App登录获取token按钮；课表同步直接使用token')
                 self.server.manager.submit(user['id'],kinds,initialize);return self.response(202,{'state':'queued'})
-            match=re.fullmatch(r'/api/links/(teaching|lab|combined)/rotate',path)
+            match=re.fullmatch(r'/api/links/(teaching|lab|exam|combined)/rotate',path)
             if match and method=='POST':
                 store.rotate(user['id'],match[1]);return self.response(200,{'links':store.links(user['id'],self.server.public_url)})
             match=re.fullmatch(r'/api/admin/users/([a-f0-9]{32})',path)

@@ -91,7 +91,7 @@ class WidgetAPI:
             config = json.loads(settings['config'])
             states = {r['kind']: dict(r) for r in connection.execute(
                 'SELECT kind,state,last_success FROM sync_state WHERE user_id=?', (user_id,))}
-            for kind in ('teaching', 'lab'):
+            for kind in ('teaching', 'lab', 'exam'):
                 cal = connection.execute('SELECT normalized,updated_at FROM calendars WHERE user_id=? AND kind=?', (user_id, kind)).fetchone()
                 state = states.get(kind, {})
                 sources[kind] = {'available': bool(cal), 'updatedAt': cal['updated_at'] if cal else None,
@@ -120,9 +120,10 @@ class WidgetAPI:
             columns.append({'date': day.isoformat(), 'weekday': day.isoweekday(),
                             'teachingWeek': (day - first).days // 7 + 1,
                             'courses': [c for c in courses if c['date'] == day.isoformat()]})
-        available = sum(s['available'] for s in sources.values())
+        core_available = sum(sources[k]['available'] for k in ('teaching', 'lab'))
+        any_available = any(s['available'] for s in sources.values())
         return {'schemaVersion': 1, 'generatedAt': stamp(), 'timezone': 'Asia/Shanghai',
-                'state': 'ok' if available == 2 else 'partial' if available else 'unavailable',
+                'state': 'ok' if core_available == 2 else 'partial' if any_available else 'unavailable',
                 'range': {'startDate': start.isoformat(), 'endDate': (end - timedelta(days=1)).isoformat(), 'days': days},
                 'term': {'name': config['term'], 'firstMonday': first.isoformat(), 'maxWeeks': config.get('maxWeekNumber')},
                 'sources': sources, 'days': columns}

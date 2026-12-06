@@ -11,7 +11,7 @@ const input=JSON.parse(readFileSync(0,'utf8'));
 const creds=input.credentials??{},config=input.config;
 let school,fetchH5;
 const identity=(profile,user)=>({name:String(profile.realName??profile.userRealName??profile.userName??profile.user_name??profile.xm??profile.name??profile.stu_name??profile.username??profile.userId??user),studentId:String(user)});
-const schoolOperations=['jw_fetch','lab_fetch','jw_login','lab_login'];
+const schoolOperations=['jw_fetch','jw_exam_fetch','jw_bundle_fetch','lab_fetch','jw_login','lab_login'];
 let temp;
 function fail(code){throw Object.assign(new Error(code),{code});}
 function teachingProfile(config,school){
@@ -20,6 +20,7 @@ function teachingProfile(config,school){
  if(!/^\d{4}$/.test(year)||!/^\d{1,2}$/.test(semester))fail('INVALID_TERM_PROFILE');
  profile.form.xnm=profile.periodsForm.xnm=year;
  profile.form.xqm=profile.periodsForm.xqm=semester;
+ if(profile.examForm){profile.examForm.xnm=year;profile.examForm.xqm=semester;}
  profile.calendarTerm=config.term;
  profile.maxWeekNumber=config.maxWeekNumber;
  return profile;
@@ -63,7 +64,8 @@ try{
    if(!creds.jw_password||!creds.student_id)fail('CREDENTIALS_MISSING');
    const profile=teachingProfile(config,school);
    const path=join(temp,'jw-request.json');writeFileSync(path,JSON.stringify(profile));
-   script='fetch-jw-password.mjs';args=['--request-config',path];extra={JW_USER:creds.student_id,JW_PASS:creds.jw_password};
+   const extraFlags=input.operation==='jw_exam_fetch'?['--exam-only']:input.operation==='jw_bundle_fetch'?['--include-exam']:[];
+   script='fetch-jw-password.mjs';args=['--request-config',path,...extraFlags];extra={JW_USER:creds.student_id,JW_PASS:creds.jw_password};
   }else{
    if(!creds.campus_password||!creds.student_id)fail('CREDENTIALS_MISSING');
    script='fetch-lab.mjs';args=['--config',configPath];extra={SSO_USER:creds.student_id,SSO_PASS:creds.campus_password};

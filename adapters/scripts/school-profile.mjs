@@ -103,5 +103,5 @@ function pinnedFetch(url,options,connection){
 }
 export function jwProfile(profile,school){
  requireEndpoints(school,['jw_base']);const url=new URL(school.jw_base),prefix=url.pathname.replace(/\/+$/,'');
- return {...profile,origin:url.origin,contextPath:prefix,path:prefix+'/kbcx/xskbcx_cxXsgrkb.html',periodsPath:prefix+'/kbcx/xskbcx_cxRjc.html',periodsForm:{...profile.periodsForm,xqh_id:school.jw_campus_id},school_config:{school_profile:school.custom?'custom':'sdut',school_custom:school.custom?Object.fromEntries(Object.entries(school).filter(([key])=>key!=='custom')):{}}};
+ return {...profile,origin:url.origin,contextPath:prefix,path:prefix+'/kbcx/xskbcx_cxXsgrkb.html',periodsPath:prefix+'/kbcx/xskbcx_cxRjc.html',periodsForm:{...profile.periodsForm,xqh_id:school.jw_campus_id},examPath:prefix+'/kwgl/kscx_cxXsksxxIndex.html',school_config:{school_profile:school.custom?'custom':'sdut',school_custom:school.custom?Object.fromEntries(Object.entries(school).filter(([key])=>key!=='custom')):{}}};
 }

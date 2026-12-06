@@ -1,6 +1,6 @@
 import {constants, createCipheriv, createPublicKey, publicEncrypt, randomInt} from 'node:crypto';
 import {request} from 'node:https';
-import {sanitizePeriods, sanitizeSchedule} from './jw-core.mjs';
+import {sanitizeExams, sanitizePeriods, sanitizeSchedule} from './jw-core.mjs';
 import {LabClient} from './lab-core.mjs';
 import {casOrigin, casProxy, fail, jwProxy, labEntry, labProxy, openBrowser, pageRequest, vpnOrigin} from './sdut-vpn-browser.mjs';
 
@@ -11,6 +11,7 @@ const labLoginPaths = new Set(['/zxcas', '/zxcas/']);
 const labExchange = '/config/sys/cas/login';
 const labTimetable = '/teach/teach/stuTime/listStuTimePage';
 const jwLoginPath = '/jwglxt/xtgl/login_slogin.html';
+const jwPublicKeyPath = '/jwglxt/xtgl/login_getPublicKey.html';
 const labFields = ['course_name','exp_name','week','week_day','jc_start','jc_end','room_name','teacher_name','form','row_id'];
 
 function captchaInputs(html) {
@@ -99,19 +100,30 @@ async function authenticateCas(exchange, loginUrl, credentials) {
 }
 
 function observeSession(browser) {
-  const state = {labIdentity:null, labKey:null};
+  const state = {labIdentity:null, labKey:null, jwKeySettled:false};
   let identityRequest;
+  const jwKeyRequests = new Set();
   browser.handleEvent = (method, params) => {
     let address;
     if (method === 'Fetch.requestPaused') address = params.request.url;
-    else if (method === 'Network.requestWillBeSent') address = params.request.url + (params.request.urlFragment ?? '');
-    else if (method === 'Page.navigatedWithinDocument') address = params.url;
+    else if (method === 'Network.requestWillBeSent') {
+      address = params.request.url + (params.request.urlFragment ?? '');
+      try {
+        const reqUrl = new URL(params.request.url);
+        if (reqUrl.origin === jwProxy && reqUrl.pathname === jwPublicKeyPath) jwKeyRequests.add(params.requestId);
+      } catch {}
+    } else if (method === 'Page.navigatedWithinDocument') address = params.url;
     else if (method === 'Page.frameNavigated') address = params.frame.url + (params.frame.urlFragment ?? '');
     else if (method === 'Network.responseReceived') {
       const url = new URL(params.response.url);
       if (url.origin === labProxy && url.pathname === labExchange && !identityRequest) identityRequest = params.requestId;
-    } else if (method === 'Network.loadingFinished' && identityRequest === params.requestId) {
-      void browser.responseBody(params.requestId).then(value => { state.labIdentity = value; }).catch(() => {});
+    } else if (method === 'Network.loadingFinished') {
+      if (identityRequest === params.requestId) {
+        void browser.responseBody(params.requestId).then(value => { state.labIdentity = value; }).catch(() => {});
+      }
+      if (jwKeyRequests.delete(params.requestId)) state.jwKeySettled = true;
+    } else if (method === 'Network.loadingFailed') {
+      if (jwKeyRequests.delete(params.requestId)) state.jwKeySettled = true;
     }
     if (!address) return;
     let url;
@@ -174,11 +186,47 @@ function resourceAddress(list, origin) {
   return null;
 }
 
-async function teaching(browser, entry, credentials, config, authOnly) {
+async function fetchJwExams(post, profile, credentials, knownIdentity) {
+  const examPath = profile.examPath || '/jwglxt/kwgl/kscx_cxXsksxxIndex.html';
+  const examQuery = '?' + new URLSearchParams(profile.examQuery || {doType:'query', gnmkdm:'N358105'});
+  const baseForm = profile.examForm || {xnm:profile.form.xnm, xqm:profile.form.xqm, ksmcdmb_id:'', kch:'', kc:'', ksrq:'', kkbm_id:''};
+  const items = [];
+  let identity = knownIdentity || null;
+  let totalPages = 1;
+  for (let page = 1; page <= totalPages; page++) {
+    if (page > 20) fail('INVALID_PAGINATION');
+    const params = new URLSearchParams({
+      ...baseForm,
+      _search:'false', nd:String(Date.now()),
+      'queryModel.showCount':'100', 'queryModel.currentPage':String(page),
+      'queryModel.sortName':'', 'queryModel.sortOrder':'asc', time:'0',
+    });
+    const raw = json(await post(examPath + examQuery, params), 'FETCH_FAILED');
+    if (!Array.isArray(raw.items)) fail('FETCH_FAILED');
+    for (const row of raw.items) {
+      const rowId = String(row.xh ?? '');
+      if (rowId && rowId !== credentials.student_id) fail('STUDENT_ID_MISMATCH');
+      if (!identity && rowId === credentials.student_id) {
+        identity = {studentId:rowId, name:String(row.xm ?? rowId)};
+      }
+    }
+    const clean = sanitizeExams(raw);
+    if (page === 1) totalPages = clean.totalPage;
+    items.push(...clean.items);
+    if (!raw.items.length) break;
+  }
+  return {items, identity};
+}
+
+async function teaching(browser, entry, state, credentials, config, mode) {
+  const authOnly = mode === 'login';
+  const wantTeaching = mode === 'teaching' || mode === 'bundle' || authOnly;
+  const wantExam = mode === 'exam' || mode === 'bundle';
   const profile = config.jwProfile;
+  state.jwKeySettled = false;
   await browser.navigate(entry);
   const fields = await browser.waitFor(() => browser.evaluate(({origin, path}) => {
-    if (location.origin !== origin || location.pathname !== path) return null;
+    if (location.origin !== origin || location.pathname !== path || document.readyState !== 'complete') return null;
     const field = name => document.getElementById(name)?.value ?? '';
     if (!field('csrftoken')) return null;
     return {
@@ -192,13 +240,14 @@ async function teaching(browser, entry, credentials, config, authOnly) {
   if (fields.captcha || fields.agreement) fail('HUMAN_VERIFICATION_REQUIRED');
   if (fields.sms) fail('SMS_VERIFICATION_REQUIRED');
   if (fields.encrypted !== '1') fail('AUTHENTICATION_FAILED');
+  // Wait for login.js's initial public-key XHR to finish so it cannot overwrite the session RSA keypair mid-login.
+  await browser.waitFor(() => state.jwKeySettled, 4000);
 
   const ajaxHeaders = {
     Accept:'text/html,application/json;q=0.9,*/*;q=0.8',
     'X-Requested-With':'XMLHttpRequest',
   };
-  const publicKeyPath = '/jwglxt/xtgl/login_getPublicKey.html';
-  const keyRequest = publicKeyPath + '?time=' + Date.now();
+  const keyRequest = jwPublicKeyPath + '?time=' + Date.now();
   let key;
   try {
     key = json(await pageRequest(browser, jwProxy, keyRequest, {headers:ajaxHeaders}), 'AUTHENTICATION_FAILED');
@@ -209,14 +258,14 @@ async function teaching(browser, entry, credentials, config, authOnly) {
     key = await browser.waitFor(() => browser.evaluate(({origin, path}) => {
       if (location.origin !== origin || location.pathname !== path) return null;
       try { return JSON.parse(document.body.innerText); } catch { return null; }
-    }, {origin:jwProxy, path:publicKeyPath}), 9000);
+    }, {origin:jwProxy, path:jwPublicKeyPath}), 9000);
   }
   if (typeof key?.modulus !== 'string' || typeof key?.exponent !== 'string') fail('AUTHENTICATION_FAILED');
 
-  const post = (path, fields) => pageRequest(browser, jwProxy, path, {
+  const post = (path, fields, extraHeaders = ajaxHeaders) => pageRequest(browser, jwProxy, path, {
     method:'POST', body:fields.toString(),
     headers:{
-      ...ajaxHeaders,
+      ...extraHeaders,
       'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8',
     },
   });
@@ -233,24 +282,51 @@ async function teaching(browser, entry, credentials, config, authOnly) {
   const form = new URLSearchParams({csrftoken:fields.csrf, language:fields.language || 'zh_CN', ydType:fields.kind || '', yhm:credentials.student_id});
   form.append('mm', password);
   form.append('mm', password);
-  const login = await post(jwLoginPath + '?time=' + Date.now(), form);
+  const login = await post(jwLoginPath + '?time=' + Date.now(), form, {
+    Accept:'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  });
   if (!login || (login.status !== 200 && login.type !== 'opaqueredirect') ||
       (login.status === 200 && /id=["'](?:csrftoken|tips)["']/.test(login.text))) fail('LOGIN_FAILED');
 
+  const fetchedAt = new Date().toISOString();
   const query = '?' + new URLSearchParams(profile.query);
-  const raw = json(await post(profile.path + query, new URLSearchParams(profile.form)), 'FETCH_FAILED');
-  const studentId = String(raw.xsxx?.XH ?? raw.xsxx?.xh ?? '');
-  if (studentId !== credentials.student_id) fail('STUDENT_ID_MISMATCH');
-  const identity = {studentId, name:String(raw.xsxx?.XM ?? studentId)};
-  const schedule = sanitizeSchedule(raw);
-  if (!authOnly && !schedule.kbList.length) fail('EMPTY_TIMETABLE');
-  const periods = authOnly ? [] : sanitizePeriods(json(
-    await post(profile.periodsPath + query, new URLSearchParams(profile.periodsForm)), 'FETCH_FAILED'));
-  return {
-    schemaVersion:1, adapter:'jw-web', fetchedAt:new Date().toISOString(), identity,
-    request:{xnm:profile.form.xnm, xqm:profile.form.xqm, gnmkdm:profile.query.gnmkdm},
-    calendarTerm:config.term, maxWeekNumber:config.maxWeekNumber, ...schedule, periods,
-  };
+  let identity = null;
+  let teachingPayload = null;
+  if (wantTeaching) {
+    const raw = json(await post(profile.path + query, new URLSearchParams(profile.form)), 'FETCH_FAILED');
+    const studentId = String(raw.xsxx?.XH ?? raw.xsxx?.xh ?? '');
+    if (studentId !== credentials.student_id) fail('STUDENT_ID_MISMATCH');
+    identity = {studentId, name:String(raw.xsxx?.XM ?? studentId)};
+    const schedule = sanitizeSchedule(raw);
+    if (!authOnly && !schedule.kbList.length) fail('EMPTY_TIMETABLE');
+    const periods = authOnly ? [] : sanitizePeriods(json(
+      await post(profile.periodsPath + query, new URLSearchParams(profile.periodsForm)), 'FETCH_FAILED'));
+    teachingPayload = {
+      schemaVersion:1, adapter:'jw-web', fetchedAt, identity,
+      request:{xnm:profile.form.xnm, xqm:profile.form.xqm, gnmkdm:profile.query.gnmkdm},
+      calendarTerm:config.term, maxWeekNumber:config.maxWeekNumber, ...schedule, periods,
+    };
+  }
+  let examPayload = null;
+  if (wantExam) {
+    const result = await fetchJwExams(post, profile, credentials, identity);
+    identity = result.identity;
+    if (!identity) {
+      // Confirm authenticated identity when no exams are published yet for this term.
+      const check = json(await post(profile.path + query, new URLSearchParams(profile.form)), 'FETCH_FAILED');
+      const studentId = String(check.xsxx?.XH ?? check.xsxx?.xh ?? '');
+      if (studentId !== credentials.student_id) fail('STUDENT_ID_MISMATCH');
+      identity = {studentId, name:String(check.xsxx?.XM ?? studentId)};
+    }
+    examPayload = {
+      schemaVersion:1, adapter:'jw-exam', fetchedAt, identity,
+      request:{xnm:profile.form.xnm, xqm:profile.form.xqm, gnmkdm:profile.examQuery?.gnmkdm || 'N358105'},
+      calendarTerm:config.term, maxWeekNumber:config.maxWeekNumber, items:result.items,
+    };
+  }
+  if (mode === 'bundle') return {schemaVersion:1, adapter:'jw-bundle', fetchedAt, identity, teaching:teachingPayload, exam:examPayload};
+  if (mode === 'exam') return examPayload;
+  return teachingPayload;
 }
 
 async function laboratory(browser, entry, state, exchange, credentials, config, authOnly) {
@@ -339,6 +415,7 @@ async function laboratory(browser, entry, state, exchange, credentials, config, 
 export async function fetchSdutVpn(executable, operation, credentials, config) {
   const authOnly = operation.endsWith('_login');
   const isTeaching = operation.startsWith('jw_');
+  const jwMode = operation === 'jw_exam_fetch' ? 'exam' : operation === 'jw_bundle_fetch' ? 'bundle' : authOnly ? 'login' : 'teaching';
   if (!credentials.student_id || !credentials.campus_password || (isTeaching && !credentials.jw_password)) fail('CREDENTIALS_MISSING');
   if (!/^\d{4}-\d{4}-[12]$/.test(config.term)) fail('INVALID_TERM_PROFILE');
 
@@ -349,7 +426,7 @@ export async function fetchSdutVpn(executable, operation, credentials, config) {
     const list = await vpnResources(browser, state, exchange, credentials);
     const entry = resourceAddress(list, isTeaching ? jwProxy : labEntry);
     if (!entry) fail('VPN_RESOURCE_UNAVAILABLE');
-    return isTeaching ? await teaching(browser, entry, credentials, config, authOnly)
+    return isTeaching ? await teaching(browser, entry, state, credentials, config, jwMode)
       : await laboratory(browser, entry, state, exchange, credentials, config, authOnly);
   } finally {
     await browser.close();

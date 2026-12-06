@@ -102,10 +102,11 @@ svg.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;s
 .section-title h2{font-size:18px;letter-spacing:.04em}
 .section-title small{font-size:9px;color:var(--muted);letter-spacing:.06em}
 .section-title .text-button{font-size:10px;color:var(--muted)}
-.sources-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}
+.sources-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .source-card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:21px 23px;position:relative;overflow:hidden}
 .source-card:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#98ad90}
 .source-card.lab:before{background:#b7a27d}
+.source-card.exam:before{background:#c06b57}
 .card-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
 .card-index{font-size:8px;color:#929a88;letter-spacing:.15em}
 .badge{display:inline-flex;align-items:center;gap:5px;border-radius:3px;padding:3px 7px;background:#edf0e6;color:#58704e;font-size:9px;line-height:1.5;white-space:nowrap}
@@ -143,6 +144,15 @@ svg.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;s
 .agenda-kind{text-align:right;font-size:9px;color:#7f8a76}
 .kind-label{padding:3px 7px;border:1px solid #dbe2d2;border-radius:3px;display:inline-block}
 .kind-label.lab{border-color:#e7ddc7;color:#9a845b}
+.kind-label.exam{border-color:#e6c6bc;color:#a65240;background:#fdf4f1}
+.exam-list .exam-row{width:100%;border:0;border-bottom:1px solid #e8e9de;background:transparent;text-align:left;transition:background .15s}
+.exam-list .exam-row:last-child{border-bottom:0}
+.exam-list .exam-row:hover{background:#fdf4f1}
+.exam-term-list{margin-bottom:20px}
+.exam-countdown{padding:3px 8px;border:1px solid #e6c6bc;border-radius:3px;display:inline-block;font-size:9px;color:#a65240;background:#fdf4f1;white-space:nowrap}
+.exam-countdown.soon{background:#f7e2da;border-color:#d9a091;color:#933f2e;font-weight:600}
+.exam-countdown.past{background:#eeeee6;border-color:#d8dad0;color:#8a8e81}
+.form-fieldset{border:0;margin:0;padding:0;display:grid;gap:18px}
 .empty{padding:37px 20px;text-align:center;color:#8b9282;font-size:11px}
 .empty .icon{width:29px;height:29px;margin:0 auto 10px;color:#a5b097}
 .page-heading{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;gap:20px}
@@ -164,6 +174,8 @@ svg.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;s
 .day-heading strong{font:20px Georgia,serif;color:#6c805e}
 .lesson{padding:10px 9px;background:var(--panel);border-radius:3px;border-left:2px solid #9daf8d;margin-bottom:10px;font-size:10px;box-shadow:0 2px 3px #3a4a3410}
 .lesson.lab{border-left-color:#bea476;background:#fbf6eb}
+.lesson.exam{border-left-color:#c06b57;background:#fdf4f1}
+.lesson.exam .lesson-label{color:#b15845}
 .lesson-time{font:11px Georgia,serif;color:#6b815c;margin-bottom:5px}
 .lesson-title{line-height:1.8;font-weight:500;margin-bottom:8px;word-break:break-word}
 .lesson-location{font-size:8px;line-height:1.8;color:#8a927e}
@@ -245,6 +257,7 @@ dialog .check-label{margin-top:20px;font-size:11px}
  .content{padding:28px}
  .topbar{padding:0 28px}
  .footer{padding-left:28px;padding-right:28px}
+ .sources-grid{grid-template-columns:1fr 1fr}
  .source-card{padding:18px}
  .source-meta{gap:10px}
  .agenda-row{grid-template-columns:72px 86px 1fr 60px;gap:10px}
@@ -321,6 +334,8 @@ dialog .check-label{margin-top:20px;font-size:11px}
  .hint-strip .button{font-size:9px;padding:5px 9px}
  .agenda-row{grid-template-columns:61px 72px 1fr;padding:13px 12px;gap:8px}
  .agenda-kind{display:none}
+ .exam-list .exam-row{grid-template-columns:62px 62px 1fr auto}
+ .exam-list .agenda-kind{display:block}
  .agenda-time{font-size:11px}
  .agenda-course strong{font-size:10px}
  .agenda-course small{font-size:8px}
@@ -749,6 +764,14 @@ body,.auth-story,.auth-form-area,.sidebar,.panel,.source-card,.subscription-card
 [data-theme=dark] .day-heading strong{color:#b8cba9}
 [data-theme=dark] :is(.auth-box input,.recovery-form input[readonly],.auth-version,.corner-ip-badge){background:var(--panel)}
 [data-theme=dark] :is(.lesson.lab,.lesson-comparison.pending,.warning-box,.conflict-summary,.school-change-note){background:#383326;border-color:#6c5f3f;color:#e6ca92}
+[data-theme=dark] .lesson.exam{background:#3a2a26;border-left-color:#d4816b;color:#f1d3c8}
+[data-theme=dark] .lesson.exam .lesson-label{color:#eb9b86}
+[data-theme=dark] :is(.lesson.exam:hover,.lesson.exam[aria-expanded=true],.lesson.exam:active){background:#49342e;border-color:#df927d}
+[data-theme=dark] .kind-label.exam,[data-theme=dark] .exam-countdown{background:#3d2b27;border-color:#7d5044;color:#f0b5a4}
+[data-theme=dark] .exam-countdown.soon{background:#52332b;border-color:#a86655;color:#ffd0c2}
+[data-theme=dark] .exam-countdown.past{background:#30362f;border-color:#454f44;color:#9da598}
+[data-theme=dark] .exam-list .exam-row{border-bottom-color:#343f35}
+[data-theme=dark] .exam-list .exam-row:hover{background:#3b2c2866}
 [data-theme=dark] .conflict-summary p{color:#d2bc8e}
 [data-theme=dark] :is(.warning-box.error,.log-row.error){background:#3a2b27;border-color:#765044;color:var(--red)}
 [data-theme=dark] .badge{background:#344731;color:#c2dbb2}

@@ -12,6 +12,7 @@ from compile_calendar import atomic_write
 ORIGIN = 'https://jw.sdut.edu.cn'
 PATH = '/jwglxt/kbcx/xskbcx_cxXsgrkb.html'
 PERIOD_PATH = '/jwglxt/kbcx/xskbcx_cxRjc.html'
+EXAM_PATH = '/jwglxt/kwgl/kscx_cxXsksxxIndex.html'
 FIELDS = ['kch','kch_id','kcmc','xqj','xqjmc','jcs','zcd','cdmc','xqmc','xm','jxbmc','xnm','xqm']
 
 
@@ -114,6 +115,91 @@ def convert(payload,config,profile):
             'endDate':(first+timedelta(weeks=maximum,days=-1)).isoformat(),'rows':rows,
             'unscheduled':[{'name':r.get('kcmc',''),'weeks':r.get('qsjsz',''),'teacher':r.get('jsxm',''),'campus':r.get('xqmc','')} for r in payload.get('sjkList',[])],
             'capturedPeriods':period_map,'metadataBasis':'term start and total weeks from explicit config/profile; website HAR does not supply these values'}
+
+
+def parse_exam_time(value):
+    text=str(value or '').strip()
+    if not text:return None
+    text=(text.replace('（','(').replace('）',')').replace('：',':')
+              .replace('～','-').replace('~','-').replace('—','-').replace('–','-').replace('至','-'))
+    match=re.search(r'(\d{4})-(\d{1,2})-(\d{1,2})\s*(?:\(\s*)?(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})\s*\)?',text)
+    if not match:return None
+    year,month,day,sh,sm,eh,em=(int(g) for g in match.groups())
+    actual=date(year,month,day)
+    if not (0<=sh<=23 and 0<=sm<=59 and 0<=eh<=23 and 0<=em<=59) or (eh,em)<=(sh,sm):
+        raise ValueError('Invalid exam clock range: '+text)
+    return actual,f'{sh:02d}:{sm:02d}',f'{eh:02d}:{em:02d}'
+
+
+def exam_title(name):
+    text=str(name or '').strip()
+    if not text:raise ValueError('Empty exam course name')
+    return text if re.match(r'^(?:\[考试\]|【考试】)',text) else '[考试] '+text
+
+
+def exam_location(room,seat):
+    room=' '.join(str(room or '').split())
+    seat=str(seat or '').strip()
+    if room and seat:return f'{room} · 座位{seat}'
+    if room:return room
+    if seat:return f'座位{seat}'
+    return ''
+
+
+def convert_exams(payload,config,profile):
+    if payload.get('adapter')!='jw-exam' or not isinstance(payload.get('items'),list):raise ValueError('Invalid JW exam envelope')
+    if payload['calendarTerm']!=config['term'] or profile['calendarTerm']!=config['term']:raise ValueError('Term mismatch')
+    if payload['request']['xnm']!=profile['form']['xnm'] or payload['request']['xqm']!=profile['form']['xqm']:raise ValueError('Request term mismatch')
+    maximum=int(payload['maxWeekNumber'])
+    if maximum!=profile['maxWeekNumber'] or not 1<=maximum<=53:raise ValueError('Invalid maximum week')
+    first=date.fromisoformat(config['week1_monday'])
+    if first.weekday()!=0:raise ValueError('First week must begin Monday')
+    source_counts={}
+    for item in payload['items']:
+        key=(str(item.get('kch') or ''),str(item.get('ksmc') or ''),str(item.get('sjbh') or ''))
+        if any(key):source_counts[key]=source_counts.get(key,0)+1
+    rows,unscheduled,seen=[],[],set()
+    for item in payload['items']:
+        if item.get('xnm') and str(item.get('xnm'))!=profile['form']['xnm']:raise ValueError('Mixed terms in exam items')
+        if item.get('xqm') and str(item.get('xqm'))!=profile['form']['xqm']:raise ValueError('Mixed terms in exam items')
+        raw_name=str(item.get('kcmc') or '').strip()
+        if not raw_name:raise ValueError('Empty exam course name')
+        parsed=parse_exam_time(item.get('kssj'))
+        if not parsed:
+            unscheduled.append({'name':raw_name,'examName':str(item.get('ksmc') or '').strip(),'rawTime':str(item.get('kssj') or '').strip()})
+            continue
+        actual,start_time,end_time=parsed
+        course_code=str(item.get('kch') or '').strip()
+        course_id='exam:'+(course_code or 'name:'+raw_name)
+        room=' '.join(str(item.get('cdmc') or '').split())
+        seat=str(item.get('zwh') or '').strip()
+        location=exam_location(room,seat)
+        exam_name=str(item.get('ksmc') or '').strip()
+        dedup_key=(course_id,actual.isoformat(),start_time,end_time,location)
+        if dedup_key in seen:continue
+        seen.add(dedup_key)
+        week=(actual-first).days//7+1
+        weekday=actual.isoweekday()
+        row={'xnxq':config['term'],'kcdm':course_id,'kcmc':exam_title(raw_name),
+             'courseName':raw_name,'courseCode':course_code,
+             'skzc':str(week),'xq':'星期'+'一二三四五六日'[weekday-1],
+             'date':actual.isoformat(),'startTime':start_time,'endTime':end_time,
+             'jxdd':location,'examRoom':room,'seatNumber':seat,
+             'campus':str(item.get('cdxqmc') or item.get('xqmc') or '').strip(),
+             'examName':exam_name,'examMode':str(item.get('ksfs') or '').strip(),
+             'assessmentMode':str(item.get('khfs') or '').strip(),
+             'retake':str(item.get('cxbj') or '').strip(),
+             'className':str(item.get('jxbmc') or '').strip(),'activityType':'exam'}
+        src_key=(course_code,exam_name,str(item.get('sjbh') or ''))
+        if any(src_key) and source_counts.get(src_key)==1:
+            row['sourceOccurrenceId']=f"exam:{profile['form']['xnm']}:{profile['form']['xqm']}:{src_key[0]}:{src_key[1]}:{src_key[2]}"
+        rows.append(row)
+    rows.sort(key=lambda r:(r['date'],r['startTime'],r['kcdm'],r['jxdd']))
+    base=config.get('school_custom',{}).get('jw_base','')+'/kwgl/kscx_cxXsksxxIndex.html' if config.get('school_profile')=='custom' else ORIGIN+EXAM_PATH
+    return {'fetchedAt':payload.get('fetchedAt'),'source':base,'sourceAdapter':'jw-exam',
+            'xnxq':config['term'],'weekNumber':None,'maxWeekNumber':maximum,'beginDate':first.isoformat(),
+            'endDate':(first+timedelta(weeks=maximum,days=-1)).isoformat(),'rows':rows,
+            'unscheduled':unscheduled,'metadataBasis':'exam dates and clock times from JW exam schedule endpoint'}
 
 
 def main():

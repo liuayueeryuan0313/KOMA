@@ -153,13 +153,14 @@ export async function openBrowser(executable) {
 }
 
 export function pageRequest(browser, origin, path, options = {}) {
-  return browser.evaluate(async ({origin, path, options}) => {
+  const url = new URL(path, origin);
+  if (url.origin !== origin || url.username || url.password) return Promise.resolve(null);
+  const requestPath = url.pathname + url.search;
+  return browser.evaluate(async ({origin, requestPath, options}) => {
     if (location.origin !== origin) return null;
-    const url = new URL(path, origin);
-    if (url.origin !== origin) return null;
-    const result = await fetch(url, {
+    const result = await fetch(requestPath, {
       ...options, credentials:'same-origin', redirect:'manual', signal:AbortSignal.timeout(7500),
     });
     return {status:result.status, type:result.type, text:await result.text()};
-  }, {origin, path, options});
+  }, {origin, requestPath, options});
 }

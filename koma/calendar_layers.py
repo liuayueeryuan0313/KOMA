@@ -7,8 +7,10 @@ from datetime import date, timedelta
 from .core import digest, json_text, now
 from adapters.scripts.compile_calendar import normalize, compile_calendar, course_teacher
 
+SOURCE_KINDS = ('teaching', 'lab', 'exam')
 TIME_FIELDS = ('week', 'weekday', 'startPeriod', 'endPeriod')
-TEXT_FIELDS = ('name', 'location', 'teacher', 'courseName', 'projectName')
+EXAM_TIME_FIELDS = ('date', 'startTime', 'endTime')
+TEXT_FIELDS = ('name', 'location', 'teacher', 'courseName', 'projectName', 'examRoom', 'seatNumber', 'examName', 'examMode', 'campus')
 
 
 def revision(row):
@@ -16,6 +18,8 @@ def revision(row):
 
 
 def _identity(row):
+    if row.get('activityType') == 'exam' or row.get('startPeriod') is None:
+        return (row['courseId'], row['originalDate'], row['startLocal'], row['endLocal'], row.get('examName', ''))
     return (row['courseId'], row['originalDate'], row['startPeriod'], row['endPeriod'], row.get('className', ''))
 
 
@@ -82,7 +86,19 @@ def ensure_layers(c, user_id, kind, config):
 
 def apply_fields(base, fields, config):
     row = {**base, **fields}
-    if any(field in fields for field in TIME_FIELDS):
+    if row.get('activityType') == 'exam' or any(field in fields for field in EXAM_TIME_FIELDS):
+        if any(field in fields for field in EXAM_TIME_FIELDS):
+            first = date.fromisoformat(config['week1_monday'])
+            start_time = row.get('startTime') or row['startLocal'][11:16]
+            end_time = row.get('endTime') or row['endLocal'][11:16]
+            raw = dict(xnxq=config['term'], kcdm=row['courseId'], kcmc=row['name'],
+                       date=row['date'], startTime=start_time, endTime=end_time,
+                       jxdd=row.get('location', ''), activityType='exam')
+            snapshot = dict(xnxq=config['term'], beginDate=first.isoformat(), maxWeekNumber=config['maxWeekNumber'], rows=[raw])
+            result = normalize(snapshot, config)['occurrences']
+            for field in ('week','weekday','originalDate','date','startTime','endTime','startLocal','endLocal'):
+                row[field] = result[0][field]
+    elif any(field in fields for field in TIME_FIELDS):
         first = date.fromisoformat(config['week1_monday'])
         raw = dict(xnxq=config['term'], kcdm=row['courseId'], kcmc=row['name'], skzc=str(row['week']), xq='星期' + '一二三四五六日'[row['weekday']-1], ksjc=str(row['startPeriod']), jsjc=str(row['endPeriod']), jxdd=row.get('location', ''))
         snapshot = dict(xnxq=config['term'], beginDate=first.isoformat(), maxWeekNumber=config['maxWeekNumber'], rows=[raw])
@@ -106,7 +122,7 @@ def effective_rows(c, user_id, kind, config):
         if not active and not edit: continue
         fields, conflicts, origin = {}, [], 'school'
         latest = dict(base)
-        if base:latest['teacher']=course_teacher(base,config)
+        if base and kind != 'exam': latest['teacher'] = course_teacher(base, config)
         if edit:
             saved, fields = json.loads(edit['baseline']), json.loads(edit['fields'])
             if edit['mode'] == 'create':
@@ -115,7 +131,7 @@ def effective_rows(c, user_id, kind, config):
                 origin = 'override'
                 reference = dict(base if active else saved)
                 if active:
-                    reference['teacher'] = course_teacher(reference, config)
+                    if kind != 'exam': reference['teacher'] = course_teacher(reference, config)
                     for field in fields:
                         if reference.get(field, '') != saved.get(field, '') and reference.get(field, '') != fields[field]:
                             conflicts.append(field)
@@ -124,7 +140,12 @@ def effective_rows(c, user_id, kind, config):
                 row = apply_fields(reference, fields, config)
         else:
             row = dict(base)
-        row['teacher'] = row.get('teacher', '') if edit and (edit['mode'] == 'create' or 'teacher' in fields) else course_teacher(row, config)
+        if kind == 'exam':
+            row.setdefault('startTime', row['startLocal'][11:16])
+            row.setdefault('endTime', row['endLocal'][11:16])
+            row['teacher'] = ''
+        else:
+            row['teacher'] = row.get('teacher', '') if edit and (edit['mode'] == 'create' or 'teacher' in fields) else course_teacher(row, config)
         row = {**row, 'occurrenceId': identifier, 'origin': origin, 'conflictFields': conflicts,
                'schoolMissing': origin == 'override' and not active,
                'schoolArrangement': latest if origin == 'override' and active else None}
@@ -137,7 +158,7 @@ def effective_rows(c, user_id, kind, config):
 
 def rebuild(c, user_id, config):
     kinds, combined = {}, []
-    for kind in ('teaching','lab'):
+    for kind in SOURCE_KINDS:
         ensure_layers(c, user_id, kind, config)
         source = c.execute('SELECT * FROM school_sources WHERE user_id=? AND kind=? AND term=?', (user_id, kind, config['term'])).fetchone()
         normalized = json.loads(source['normalized'])
@@ -148,8 +169,8 @@ def rebuild(c, user_id, config):
         row['timeOverlap']=any(row is not other and row['startLocal']<other['endLocal'] and other['startLocal']<row['endLocal'] for other in combined)
     aggregate = {**kinds['teaching'][1], 'occurrences': sorted(combined, key=lambda r: (r['startLocal'], r['courseId']))}
     for kind, (snapshot, normalized) in [*kinds.items(), ('combined', ({'sourceAdapter':'layered'}, aggregate))]:
-        # Keep an absent source unavailable until it contains school or manual rows.
-        if kind != 'combined' and not normalized['occurrences'] and not snapshot['rows']:
+        # Keep an absent source unavailable until it contains school or manual rows (synced 0-exam terms remain valid).
+        if kind != 'combined' and not normalized['occurrences'] and not snapshot['rows'] and not (kind == 'exam' and snapshot.get('sourceAdapter') == 'jw-exam'):
             c.execute('DELETE FROM calendars WHERE user_id=? AND kind=?', (user_id, kind)); continue
         ics, metrics = compile_calendar(normalized, config)
         rows = normalized['occurrences']
@@ -188,7 +209,7 @@ def resolve_occurrence(store, user_id, kind, identifier, action, expected_revisi
         elif action == 'keep':
             existing = c.execute('SELECT baseline FROM manual_occurrences WHERE user_id=? AND kind=? AND term=? AND identifier=?', (user_id,kind,config['term'],identifier)).fetchone()
             baseline = row['schoolArrangement'] or {**json.loads(existing['baseline']), '_ack_missing':True}
-            baseline['teacher'] = course_teacher(baseline, config)
+            if kind != 'exam': baseline['teacher'] = course_teacher(baseline, config)
             c.execute('UPDATE manual_occurrences SET baseline=? WHERE user_id=? AND kind=? AND term=? AND identifier=?', (json_text(baseline),user_id,kind,config['term'],identifier))
         else: raise ValueError('无效冲突处理方式')
         rebuild(c,user_id,config)
@@ -201,7 +222,7 @@ def migrate_legacy(store):
         c.execute('BEGIN IMMEDIATE')
         for settings in c.execute('SELECT user_id,config FROM settings').fetchall():
             config=json.loads(settings['config'])
-            calendars=c.execute("SELECT normalized FROM calendars WHERE user_id=? AND kind IN ('teaching','lab')",(settings['user_id'],)).fetchall()
+            calendars=c.execute("SELECT normalized FROM calendars WHERE user_id=? AND kind IN ('teaching','lab','exam')",(settings['user_id'],)).fetchall()
             needs_upgrade=False
             for calendar in calendars:
                 normalized=json.loads(calendar['normalized'])

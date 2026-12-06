@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs';
 import {createPublicKey,publicEncrypt,constants,createHash} from 'node:crypto';
-import {sanitizeSchedule,sanitizePeriods,validateProfile} from './jw-core.mjs';
+import {sanitizeSchedule,sanitizePeriods,sanitizeExams,validateProfile} from './jw-core.mjs';
 import {schoolProfile,schoolFetch} from './school-profile.mjs';
 
 import {dirname,resolve} from 'node:path';
@@ -8,6 +8,8 @@ function arg(name,fallback){const i=process.argv.indexOf(name);if(i<0)return fal
 function atomic(file,value){file=resolve(file);mkdirSync(dirname(file),{recursive:true});const temp=file+'.'+process.pid+'.tmp';writeFileSync(temp,JSON.stringify(value,null,2));renameSync(temp,file);}
 const output=arg('--output','build/jw-response.sanitized.json'),evidenceOutput=arg('--evidence-output');
 const authOnly=process.argv.includes('--auth-only');
+const examOnly=process.argv.includes('--exam-only');
+const includeExam=examOnly||process.argv.includes('--include-exam');
 let origin,loginPath,fetchSchool;
 const jar=new Map(),trace=[];
 let loginSubmitted=false;
@@ -73,16 +75,50 @@ try{
   const tips=logged.text.match(/<p\b[^>]*id=["']tips["'][^>]*>([\s\S]*?)<\/p>/i)?.[1]?.replace(/<[^>]*>/g,'').trim();
   report={state:'LOGIN_FAILED',loginSubmitted:true,loginAttempts:1,loginResponseStatus,serverMessage:tips?.replaceAll(user,'<account>')?.replaceAll(password,'<redacted>')||'Login page returned',trace};
  }else{
+  const fetchedAt=new Date().toISOString();
   const query='?'+new URLSearchParams(profile.query);
-  const rawSchedule=json(await request(profile.path+query,'POST',new URLSearchParams(profile.form).toString()));
-  const schedule=sanitizeSchedule(rawSchedule);
-  const identity={name:String(rawSchedule.xsxx?.XM||user),studentId:String(rawSchedule.xsxx?.XH||user)};
-  if(identity.studentId!==user)throw Error('STUDENT_ID_MISMATCH');
-  if(!authOnly&&schedule.kbList.length===0)throw Error('EMPTY_TIMETABLE');
-  const periods=authOnly?[]:sanitizePeriods(json(await request(profile.periodsPath+query,'POST',new URLSearchParams(profile.periodsForm).toString())));
-  const payload={schemaVersion:1,adapter:'jw-web',fetchedAt:new Date().toISOString(),identity,request:{xnm:profile.form.xnm,xqm:profile.form.xqm,gnmkdm:'N2151'},calendarTerm:profile.calendarTerm,maxWeekNumber:profile.maxWeekNumber,...schedule,periods};
+  let identity=null,teachingPayload=null,schedule={kbList:[],sjkList:[]},periods=[];
+  if(!examOnly){
+   const rawSchedule=json(await request(profile.path+query,'POST',new URLSearchParams(profile.form).toString()));
+   schedule=sanitizeSchedule(rawSchedule);
+   identity={name:String(rawSchedule.xsxx?.XM||user),studentId:String(rawSchedule.xsxx?.XH||user)};
+   if(identity.studentId!==user)throw Error('STUDENT_ID_MISMATCH');
+   if(!authOnly&&schedule.kbList.length===0)throw Error('EMPTY_TIMETABLE');
+   periods=authOnly?[]:sanitizePeriods(json(await request(profile.periodsPath+query,'POST',new URLSearchParams(profile.periodsForm).toString())));
+   teachingPayload={schemaVersion:1,adapter:'jw-web',fetchedAt,identity,request:{xnm:profile.form.xnm,xqm:profile.form.xqm,gnmkdm:'N2151'},calendarTerm:profile.calendarTerm,maxWeekNumber:profile.maxWeekNumber,...schedule,periods};
+  }
+  let examPayload=null;
+  if(includeExam&&!authOnly){
+   const examPath=profile.examPath||(prefix+'/kwgl/kscx_cxXsksxxIndex.html');
+   const examQuery='?'+new URLSearchParams(profile.examQuery||{doType:'query',gnmkdm:'N358105'});
+   const examForm=profile.examForm||{xnm:profile.form.xnm,xqm:profile.form.xqm,ksmcdmb_id:'',kch:'',kc:'',ksrq:'',kkbm_id:''};
+   const items=[];let totalPages=1;
+   for(let page=1;page<=totalPages;page++){
+    if(page>20)throw Error('INVALID_PAGINATION');
+    const params=new URLSearchParams({...examForm,_search:'false',nd:String(Date.now()),'queryModel.showCount':'100','queryModel.currentPage':String(page),'queryModel.sortName':'','queryModel.sortOrder':'asc',time:'0'});
+    const rawExam=json(await request(examPath+examQuery,'POST',params.toString()));
+    if(!Array.isArray(rawExam.items))throw Error('FETCH_FAILED');
+    for(const row of rawExam.items){
+     const rowId=String(row.xh??'');
+     if(rowId&&rowId!==user)throw Error('STUDENT_ID_MISMATCH');
+     if(!identity&&rowId===user)identity={name:String(row.xm||rowId),studentId:rowId};
+    }
+    const clean=sanitizeExams(rawExam);
+    if(page===1)totalPages=clean.totalPage;
+    items.push(...clean.items);
+    if(!rawExam.items.length)break;
+   }
+   if(!identity){
+    const rawSchedule=json(await request(profile.path+query,'POST',new URLSearchParams(profile.form).toString()));
+    const studentId=String(rawSchedule.xsxx?.XH??rawSchedule.xsxx?.xh??'');
+    if(studentId!==user)throw Error('STUDENT_ID_MISMATCH');
+    identity={name:String(rawSchedule.xsxx?.XM||studentId),studentId};
+   }
+   examPayload={schemaVersion:1,adapter:'jw-exam',fetchedAt,identity,request:{xnm:profile.form.xnm,xqm:profile.form.xqm,gnmkdm:profile.examQuery?.gnmkdm||'N358105'},calendarTerm:profile.calendarTerm,maxWeekNumber:profile.maxWeekNumber,items};
+  }
+  const payload=examOnly?examPayload:includeExam?{schemaVersion:1,adapter:'jw-bundle',fetchedAt,identity,teaching:teachingPayload,exam:examPayload}:teachingPayload;
   atomic(output,payload);
-  report={state:'VERIFIED',testedAt:new Date().toISOString(),freshHttpSession:true,source:'independent HTTP client trace; not Chrome HAR',loginSubmitted:true,loginAttempts:1,loginResponseStatus,scheduleRules:schedule.kbList.length,unscheduled:schedule.sjkList.length,periods:periods.length,passwordSaved:false,cookieSaved:false,csrfSaved:false,appLoginRequested:false,trace};
+  report={state:'VERIFIED',testedAt:new Date().toISOString(),freshHttpSession:true,source:'independent HTTP client trace; not Chrome HAR',loginSubmitted:true,loginAttempts:1,loginResponseStatus,scheduleRules:schedule.kbList.length,unscheduled:schedule.sjkList.length,periods:periods.length,exams:examPayload?.items?.length??0,passwordSaved:false,cookieSaved:false,csrfSaved:false,appLoginRequested:false,trace};
  }
 }catch(e){report={state:'STOPPED',reason:/^[A-Z_]+$/.test(e.message)?e.message:'NETWORK_OR_PROTOCOL_ERROR',loginSubmitted,loginAttempts:loginSubmitted?1:0,passwordSaved:false,cookieSaved:false,appLoginRequested:false,trace};}
 finally{jar.clear();}

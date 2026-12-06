@@ -40,25 +40,37 @@ def normalize(source, config):
     for row in source['rows']:
         if row['xnxq'] != source['xnxq']:
             raise ValueError('Mixed terms in response')
-        week, weekday = int(row['skzc']), DAYS[row['xq']]
-        p1, p2 = int(row['ksjc']), int(row['jsjc'])
-        if not 1 <= week <= maximum or not 1 <= p1 <= p2:
-            raise ValueError('Invalid course week or periods')
-        block = config.get('period_ranges', {}).get(f'{p1}-{p2}')
-        if block:
-            start_text, end_text = block
+        explicit_time = row.get('activityType') == 'exam' or (row.get('date') and row.get('startTime') and row.get('endTime'))
+        if explicit_time:
+            actual = date.fromisoformat(str(row['date']))
+            original = actual
+            start_clock = time.fromisoformat(str(row['startTime']))
+            end_clock = time.fromisoformat(str(row['endTime']))
+            if end_clock <= start_clock:
+                raise ValueError('Exam end must be later than start')
+            week = (actual - first).days // 7 + 1
+            weekday = actual.isoweekday()
+            p1, p2 = None, None
         else:
-            begin, end = config['periods'].get(str(p1)), config['periods'].get(str(p2))
-            if not begin or not end:
-                raise ValueError(f'Missing clock times for periods {p1}-{p2}')
-            start_text, end_text = begin[0], end[1]
-        start_clock, end_clock = time.fromisoformat(start_text), time.fromisoformat(end_text)
-        if end_clock <= start_clock:
-            raise ValueError('Class end must be later than start')
-        original = first + timedelta(days=(week - 1) * 7 + weekday - 1)
-        if original.isoformat() in cancelled:
-            continue
-        actual = date.fromisoformat(overrides.get(original.isoformat(), original.isoformat()))
+            week, weekday = int(row['skzc']), DAYS[row['xq']]
+            p1, p2 = int(row['ksjc']), int(row['jsjc'])
+            if not 1 <= week <= maximum or not 1 <= p1 <= p2:
+                raise ValueError('Invalid course week or periods')
+            block = config.get('period_ranges', {}).get(f'{p1}-{p2}')
+            if block:
+                start_text, end_text = block
+            else:
+                begin, end = config['periods'].get(str(p1)), config['periods'].get(str(p2))
+                if not begin or not end:
+                    raise ValueError(f'Missing clock times for periods {p1}-{p2}')
+                start_text, end_text = begin[0], end[1]
+            start_clock, end_clock = time.fromisoformat(start_text), time.fromisoformat(end_text)
+            if end_clock <= start_clock:
+                raise ValueError('Class end must be later than start')
+            original = first + timedelta(days=(week - 1) * 7 + weekday - 1)
+            if original.isoformat() in cancelled:
+                continue
+            actual = date.fromisoformat(overrides.get(original.isoformat(), original.isoformat()))
         name = str(row['kcmc']).strip()
         if not name:
             raise ValueError('Empty course name')
@@ -70,7 +82,11 @@ def normalize(source, config):
                  'week':week, 'weekday':weekday, 'originalDate':original.isoformat(),
                  'date':actual.isoformat(), 'startPeriod':p1, 'endPeriod':p2,
                  'startLocal':start.isoformat(), 'endLocal':end.isoformat(), 'location':location}
-        for field in ['teacher','className','campus','activityType','courseName','projectName','selectionType']:
+        if explicit_time:
+            entry['startTime'] = start_clock.strftime('%H:%M')
+            entry['endTime'] = end_clock.strftime('%H:%M')
+        for field in ['teacher','className','campus','activityType','courseName','projectName','selectionType',
+                      'examRoom','seatNumber','examName','examMode','assessmentMode','retake','courseCode']:
             if row.get(field):
                 entry[field]=str(row[field])
         if row.get('sourceOccurrenceId'):entry['sourceOccurrenceId']=str(row['sourceOccurrenceId'])
@@ -104,6 +120,8 @@ def course_teacher(row, config):
 
 
 def display_location(row, config):
+    if row.get('activityType') == 'exam':
+        return row['location']
     return ' '.join(v for v in [row['location'],course_teacher(row,config)] if v)
 
 
@@ -128,8 +146,13 @@ def compile_calendar(normalized, config):
              'TZOFFSETFROM:+0800','TZOFFSETTO:+0800','TZNAME:CST','END:STANDARD','END:VTIMEZONE']
     groups = defaultdict(list)
     for row in normalized['occurrences']:
-        presentation = json.dumps([row['name'],course_teacher(row,config),row['startLocal'][11:],row['endLocal'][11:],row.get('projectName',''),row.get('selectionType','')],ensure_ascii=False)
-        key = (row['term'],row['courseId'],row['weekday'],row['startPeriod'],row['endPeriod'],row['location'],row.get('eventUid',''),presentation)
+        is_exam = row.get('activityType') == 'exam'
+        if is_exam:
+            presentation = json.dumps([row['name'],row['startLocal'][11:],row['endLocal'][11:],row.get('examName',''),row.get('examRoom',''),row.get('seatNumber',''),row.get('examMode',''),row.get('assessmentMode',''),row.get('campus','')],ensure_ascii=False)
+            key = (row['term'],row['courseId'],row['weekday'],0,0,row['location'],row.get('eventUid',''),row['date'],presentation)
+        else:
+            presentation = json.dumps([row['name'],course_teacher(row,config),row['startLocal'][11:],row['endLocal'][11:],row.get('projectName',''),row.get('selectionType','')],ensure_ascii=False)
+            key = (row['term'],row['courseId'],row['weekday'],row['startPeriod'],row['endPeriod'],row['location'],row.get('eventUid',''),'',presentation)
         groups[key].append(row)
     recurring = 0
     for key, rows in sorted(groups.items()):
@@ -137,18 +160,33 @@ def compile_calendar(normalized, config):
         first = rows[0]
         starts = sorted({datetime.fromisoformat(r['startLocal']) for r in rows})
         start, end = starts[0], datetime.fromisoformat(first['endLocal'])
-        uid_key = json.dumps([config['calendar_id'],*key], ensure_ascii=False, separators=(',',':'))
+        uid_key_items = key[:7] + (key[8],) if not key[7] else key
+        uid_key = json.dumps([config['calendar_id'],*uid_key_items], ensure_ascii=False, separators=(',',':'))
         uid = first.get('eventUid') or hashlib.sha256(uid_key.encode('utf-8')).hexdigest()+'@sdut-calendar-kit'
         weeks = ','.join(map(str,sorted({r['week'] for r in rows})))
         details = config.get('course_details',{}).get(first['courseId'],config.get('course_details',{}).get(first['name'],{}))
-        description = f"第{first['startPeriod']}-{first['endPeriod']}节；教学周：{weeks}"
-        teacher=course_teacher(first,config)
-        if teacher:
-            description += '\n教师：'+teacher
-        if first.get('activityType')=='laboratory':
-            description += '\n实验项目：'+first['projectName']+'\n安排类型：'+first['selectionType']
-        if details.get('note'):
-            description += '\n'+details['note']
+        if first.get('activityType') == 'exam':
+            parts = [f"考试时间：{first['date']} {first['startLocal'][11:16]}-{first['endLocal'][11:16]}"]
+            if first.get('examName'): parts.append('考试批次：' + first['examName'])
+            if first.get('examRoom'): parts.append('考场：' + first['examRoom'])
+            if first.get('seatNumber'): parts.append('座位号：' + first['seatNumber'])
+            if first.get('campus'): parts.append('校区：' + first['campus'])
+            mode_text = ' / '.join(v for v in [first.get('examMode'), first.get('assessmentMode')] if v)
+            if mode_text: parts.append('考试方式：' + mode_text)
+            if first.get('retake') == '是': parts.append('重修标记：是')
+            if first.get('className'): parts.append('教学班：' + first['className'])
+            if first.get('courseCode'): parts.append('课程号：' + first['courseCode'])
+            if details.get('note'): parts.append(details['note'])
+            description = '\n'.join(parts)
+        else:
+            description = f"第{first['startPeriod']}-{first['endPeriod']}节；教学周：{weeks}"
+            teacher=course_teacher(first,config)
+            if teacher:
+                description += '\n教师：'+teacher
+            if first.get('activityType')=='laboratory':
+                description += '\n实验项目：'+first['projectName']+'\n安排类型：'+first['selectionType']
+            if details.get('note'):
+                description += '\n'+details['note']
         lines += ['BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp,'LAST-MODIFIED:'+stamp,
                   'DTSTART;TZID=Asia/Shanghai:'+start.strftime('%Y%m%dT%H%M%S'),
                   'DTEND;TZID=Asia/Shanghai:'+end.strftime('%Y%m%dT%H%M%S'),
