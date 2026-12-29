@@ -1,15 +1,15 @@
 # README 截图维护说明
 
-主 README 已插入 8 张 v0.3.0 实际界面截图。它们来自独立演示环境，所有学生信息、课表与同步记录均为虚构数据；订阅地址使用 `calendar.example.com`，不能读取真实课表。
+使用指南已插入 8 张 v0.4.6 实际界面截图。它们来自独立演示环境，所有学生信息、课表与同步记录均为虚构数据；订阅地址经过遮挡，不能读取真实课表。
 
 ## 截图列表
 
 | 位置标记 | 文件 | 内容 |
 | --- | --- | --- |
-| `SCREENSHOT:overview` | `overview.jpg` | 首页、教学与实验同步状态、纸猫 |
-| `SCREENSHOT:timetable` | `timetable.jpg` | 按教学周查看课程，区分教学与实验 |
-| `SCREENSHOT:subscriptions` | `subscriptions.jpg` | 聚合、教学、实验订阅及手机导入说明 |
-| `SCREENSHOT:school-settings` | `school-settings.jpg` | 自定义学校与三平台兼容说明 |
+| `SCREENSHOT:overview` | `overview.jpg` | 首页、三份课表同步状态、纸猫 |
+| `SCREENSHOT:timetable` | `timetable.jpg` | 按教学周查看课程，区分教学、实验与考试 |
+| `SCREENSHOT:subscriptions` | `subscriptions.jpg` | 聚合、教学、实验、考试订阅及手机导入说明 |
+| `SCREENSHOT:school-settings` | `school-settings.jpg` | 学校账户和教学来源 |
 | `SCREENSHOT:logs` | `logs.jpg` | 学校拉取记录 |
 | `SCREENSHOT:admin` | `admin.jpg` | 管理员与普通用户权限 |
 | `SCREENSHOT:mobile` | `mobile.jpg` | 390×844 视口的手机课表 |

@@ -75,14 +75,14 @@ App、实验及 CAS 的厂商归属包含接口特征推断，应以目标学校
 
 ## 界面预览
 
-以下截图来自 v0.3.0 的独立演示环境，姓名、学号、课程、教室和同步记录均为虚构示例；订阅链接是不可用的示例地址。图片统一存放在 `docs/images/`，可按 [截图替换说明](images/README.md) 更新。
+以下截图来自 v0.4.6 的独立演示环境，姓名、学号、课程、教室和同步记录均为虚构示例；订阅链接是不可用的示例地址。图片统一存放在 `docs/images/`，可按 [截图替换说明](images/README.md) 更新。
 
 ### 主界面与课表
 
-我的课间展示教学与实验状态，课表页按教学周查看课程安排。
+日程概览可查看下一节课、当天安排和近期考试。我的课表按教学周展示课程和考试。
 
 <!-- SCREENSHOT:overview -->
-![我的课间：教学与实验同步状态](images/overview.jpg)
+![日程概览与三份课表同步状态](images/overview.jpg)
 
 <!-- SCREENSHOT:timetable -->
 ![课表一览：按教学周查看课程](images/timetable.jpg)
@@ -92,7 +92,7 @@ App、实验及 CAS 的厂商归属包含接口特征推断，应以目标学校
 订阅页区分 ICS 与 CalDAV；学校配置页统一管理学校、教学来源及实验接入。
 
 <!-- SCREENSHOT:subscriptions -->
-![日历订阅：聚合、教学与实验](images/subscriptions.jpg)
+![日历订阅：聚合、教学、实验与考试](images/subscriptions.jpg)
 
 <!-- SCREENSHOT:school-settings -->
 ![学校与平台：内置学校及自定义接入](images/school-settings.jpg)

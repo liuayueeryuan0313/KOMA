@@ -26,7 +26,29 @@ function renderClientIp(info){
   badge.setAttribute('aria-label',ip?'在 Net.Coffee 查询当前访问 IP：'+summary+'（新标签页）':'');
  }
 }
-const paths={home:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',calendar:'M5 5h14v15H5z M8 3v4m8-4v4M5 10h14m-11 4h2m4 0h2m-8 3h2',link:'m9 15 6-6 M8 16l-2 2a4 4 0 0 1-5-5l4-4a4 4 0 0 1 5 0 M14 15a4 4 0 0 0 5 0l4-4a4 4 0 0 0-5-5l-2 2',activity:'M3 13h4l3-8 4 14 3-6h4',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M10 2h4l1 3 3 1 3 3-2 3 1 3-3 3-3-1-2 2-3-1-1-3-3-1-1-4 2-2-1-3 3-3z',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-3a7 7 0 0 1 14 0v3 M16 4a4 4 0 0 1 0 7m2 4a6 6 0 0 1 4 6',logout:'M9 4H4v16h5 M13 8l5 4-5 4m-4-4h12',refresh:'M20 8a9 9 0 0 0-15-3L2 8m0-5v5h5 M4 16a9 9 0 0 0 15 3l3-3m0 5v-5h-5',arrow:'M5 12h14m-6-6 6 6-6 6',chevron:'m9 5 7 7-7 7',alert:'m12 3 10 18H2z M12 9v5m0 3v1',book:'M12 5 3 3v16l9 2 9-2V3z M12 5v16',copy:'M8 8h12v12H8z M5 15H3V3h12v2',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2',check:'m5 12 4 4L19 6',lock:'M6 10h12v11H6z M8 10V6a4 4 0 0 1 8 0v4'};
+const paths={
+ home:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
+ calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2z M8 3v4m8-4v4M3 10h18m-14 4h2m4 0h2m-8 3h2',
+ link:'m9 15 6-6 M9 18l-1 1a4.3 4.3 0 0 1-6-6l4-4a4.3 4.3 0 0 1 6 0 M15 6l1-1a4.3 4.3 0 0 1 6 6l-4 4a4.3 4.3 0 0 1-6 0',
+ activity:'M2 13h5l3-9 4 16 3-10 2 3h3',
+ settings:'M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0m7 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+ users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-2a7 6 0 0 1 14 0v2 M16 4a4 4 0 0 1 0 7m2 3a6 6 0 0 1 4 6',
+ portrait:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20 M12 12a3 3 0 1 0 0-6 3 3 0 1 0 0 6 M5 19a8 8 0 0 1 14 0',
+ terminal:'M3 4h18v16H3z M7 9l3 3-3 3m5 0h5',
+ info:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20 M12 11v5m0-9v.5',
+ logout:'M9 4H4v16h5 M16 7l5 5-5 5m-8-5h13',
+ refresh:'M21 9a9.4 9.4 0 0 0-15.5-3L3 9m0-6v6h6 M3 15a9.4 9.4 0 0 0 15.5 3l2.5-3m0 6v-6h-6',
+ arrow:'M4 12h16m-7-7 7 7-7 7',chevron:'m9 5 7 7-7 7',down:'m6 9 6 6 6-6',
+ alert:'m12 3 10 18H2z M12 9v5m0 3v1',book:'M12 5 3 3v16l9 2 9-2V3z M12 5v16',
+ copy:'M8 8h13v13H8z M5 16H3V3h13v2',download:'M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4',
+ clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 7v5l4 2',
+ check:'m5 12 4 4L19 6',lock:'M5 10h14v11H5z M8 10V6a4 4 0 0 1 8 0v4',
+ place:'M12 22S4 14.5 4 10a8 8 0 0 1 16 0c0 4.5-8 12-8 12z M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+ eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
+ eyeOff:'M3 3l18 18M9 5.5a10 10 0 0 1 3-.5c6.5 0 10 7 10 7a19 19 0 0 1-3 4M5 8a19 19 0 0 0-3 4s3.5 7 10 7a10 10 0 0 0 4-1',
+ diagonal:'M5 19 19 5M6 5h13v13',
+ close:'m6 6 12 12M6 18 18 6',plus:'M12 5v14M5 12h14'
+};
 const icon=(name,extra='')=>`<svg class="icon ${extra}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.book}"/></svg>`;
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 let lastAnimatedPage='',registrationBusy=false;
@@ -34,7 +56,10 @@ let updateState=null,updateChecking=false;
 let editingLessonKey='';
 let widgetStatus=null,widgetError='',widgetBusy=false,widgetRequest=0;
 let csrf='',data=null,bootstrap=null,page='overview',authMode='login',week=1,kindFilter='all',logFilter='school',subscriptionTab='ics',adminUsers=[],polling=false;
-const labels={overview:'我的课间',timetable:'课表一览',subscriptions:'订阅日历',logs:'同步记录',settings:'账户与同步',debug:'调试',admin:'用户管理'};
+const labels={overview:'日程概览',timetable:'我的课表',subscriptions:'订阅日历',logs:'同步记录',settings:'账户与同步',debug:'调试',admin:'用户管理'};
+const kinds=['teaching','lab','exam'];
+const shortKind={teaching:'教学',lab:'实验',exam:'考试'};
+let agendaDate='',calendarMonth='',showSevenDays=false,clockTimer;
 const kindNames={teaching:'教学课表',lab:'实验课表',exam:'考试课表',combined:'聚合课表',account:'账户设置',admin:'用户管理'};
 const sourceNames={app:'校园 App',jw:'教务系统','lab-cas':'学生服务大厅 · 统一门户'};
 const stateNames={ok:'同步正常',warning:'已故障转移',error:'同步异常',idle:'等待同步',running:'正在同步',queued:'等待执行'};
@@ -42,7 +67,15 @@ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).form
 function fmt(value,short=false){if(!value)return '尚未更新';return new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',...(short?{}:{year:'numeric'}),hour12:false}).format(new Date(value));}
 function dateISO(date){return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(date);}
 function shifted(date,days){return new Date(new Date(date+'T00:00:00+08:00').getTime()+days*86400000);}
-function currentWeek(){return Math.max(1,Math.min(data.settings.config.maxWeekNumber,Math.floor((new Date(today()+'T00:00:00+08:00')-new Date(data.settings.config.week1_monday+'T00:00:00+08:00'))/604800000)+1));}
+function currentWeek(){return weekOf(today());}
+function weekOf(date){
+ const config=data.settings.config;
+ const elapsed=shifted(date,0)-shifted(config.week1_monday,0);
+ return Math.max(1,Math.min(config.maxWeekNumber,Math.floor(elapsed/604800000)+1));
+}
+function termLabel(term){
+ return esc(term).replace(/^(\d{4})-(\d{4})-([12])$/,(_,start,end,part)=>start+'–'+end+' 学年 · 第'+(part==='1'?'一':'二')+'学期');
+}
 function enterEffect(element,frames=null,options={}){
  if(!element?.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
  element.getAnimations?.().forEach(animation=>animation.cancel());
@@ -53,35 +86,267 @@ function enterPage(){
  lastAnimatedPage=page;
  [...($('#content').children||[])].filter(el=>!el.classList.contains('lesson-create')).forEach((el,index)=>enterEffect(el,null,{delay:Math.min(index*24,100),fill:'backwards'}));
 }
-function toast(message,error=false){const el=$('#toast');el.textContent=message;el.className='toast'+(error?' error':'');el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,4500);}
+function toast(message,error=false){
+ const status=$('#toast');
+ const host=$('#modal').open?$('#modal'):document.body;
+ host.append(status);
+ status.textContent=message;
+ status.className='toast'+(error?' error':'');
+ status.hidden=false;
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>status.hidden=true,4500);
+}
 async function api(path,options={}){
  const response=await fetch(path,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(csrf?{'X-CSRF-Token':csrf}:{}),...(options.headers||{})}});
  const value=await response.json();if(!response.ok){if(response.status===401&&data){data=null;showAuth();}throw Error(value.error||'请求未完成');}return value;
 }
-function modal(title,body,actions,closable=true,actionsClass=''){$('#modal-content').innerHTML=`<h2 id="modal-title">${esc(title)}</h2>${body}<div class="dialog-actions ${esc(actionsClass)}">${closable?'<button class="button" data-action="close-modal">关闭</button>':''}${actions||''}</div>`;$('#modal').showModal();enterEffect($('#modal'),[{opacity:0,transform:'translateY(12px) scale(.98)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:230});}
-function disclaimer(firstUse=false){modal('使用说明与免责声明',`${firstUse?'<p class="panel-description">首次使用课间，请先阅读以下说明。</p>':''}<p>${esc(bootstrap.disclaimer)}</p><p style="margin-top:17px;font-size:10px">版本 ${esc(bootstrap.disclaimer_version)} · 开发者 安稳 · <a class="credit-link" href="https://github.com/liuayueeryuan0313" target="_blank" rel="noopener noreferrer" aria-label="安稳的 GitHub，另开窗口">© 2026 安稳 <span aria-hidden="true">↗</span></a>，版权所有。</p>`,firstUse?'<button class="button primary" data-action="ack-disclaimer">我已阅读，继续使用</button>':'',!firstUse);}
-function maybeFirstUseNotice(){let seen=false;try{seen=localStorage.getItem('koma.disclaimer.version')===bootstrap.disclaimer_version;}catch{}if(!seen)disclaimer(true);}
-function showAuth(){csrf='';widgetRequest++;widgetStatus=null;widgetError='';widgetBusy=false;if($('#widget-token-secret')){$('#modal').close();clearWidgetSecret();}$('#workspace').hidden=true;$('#auth').hidden=false;$('#loading').hidden=true;$('#setup-tab').hidden=!bootstrap.setup_required;setAuthMode('login');lastAnimatedPage='';enterEffect($('.auth-story'),null,{duration:420});enterEffect($('.auth-box'),null,{duration:340,delay:60,fill:'backwards'});document.dispatchEvent?.(new Event('koma:render'));}
-function setAuthMode(mode){const changed=authMode!==mode;authMode=mode;$$('[data-auth]').forEach(button=>{button.classList.toggle('active',button.dataset.auth===mode);button.setAttribute('aria-selected',button.dataset.auth===mode)});$('#auth-title').textContent=mode==='login'?'很高兴见到你。':mode==='register'?'给日常，一本新笔记。':'从这里开始。';$('#auth-description').textContent=mode==='setup'?'创建首个管理员账户。':'登录账户后，可配置自己的学校课表。';$('#auth-submit').innerHTML=(mode==='login'?'进入课间':mode==='register'?'创建我的账户':'创建管理员')+' <span>↗</span>';$('#consent-field').hidden=mode==='login';$('#forgot-password').hidden=mode!=='login';$('#register-recovery-hint').hidden=mode!=='register';$('#setup-field').hidden=mode!=='setup';$('#auth-error').textContent='';$('#auth-form [name=password]').autocomplete=mode==='login'?'current-password':'new-password';$('#auth-form [name=password]').minLength=mode==='login'?0:10;$('#auth-form [name=password]').maxLength=256;if(changed)enterEffect($('.auth-box'),null,{duration:200});}
-async function refresh(force=false){
- if(polling)return;polling=true;
- try{const next=await api('/api/dashboard');const changed=JSON.stringify(next)!==JSON.stringify(data);data=next;if((changed||force)&&(!['INPUT','SELECT'].includes(document.activeElement?.tagName)||force)&&page!=='settings')render();if(page==='settings')updatePlatformStatuses();}
- finally{polling=false;}
+function modal(title,body,actions,closable=true){
+ const close=closable?`<button type="button" class="icon-button" data-action="close-modal" aria-label="关闭">${icon('close')}</button>`:'';
+ const cancel=closable?'<button type="button" class="button" data-action="close-modal">取消</button>':'';
+ const footer=actions?`<div class="dialog-actions">${cancel}${actions}</div>`:'';
+ $('#modal-content').innerHTML=`<header class="dialog-title"><h2 id="modal-title" tabindex="-1">${esc(title)}</h2>${close}</header>
+  <div class="dialog-body">${body}</div>${footer}`;
+ $('#modal').showModal();
+ $('#modal').scrollTop=0;
+ if(!closable)$('#modal-title').focus?.();
+ enterEffect($('#modal'),null,{duration:200});
 }
-function showWorkspace(){ $('#auth').hidden=true;$('#workspace').hidden=false;$('#loading').hidden=true;week=currentWeek();render();updateVersionBadge();if(page==='subscriptions')loadWidgetStatus();if(!updateState)checkUpdates(false);}
-function pageHeading(eyebrow,title,description,action=''){return `<div class="page-heading"><div><span class="eyebrow">${eyebrow}</span><h1>${title}</h1><p>${description}</p></div>${action}</div>`;}
-function badge(state){return `<span class="badge ${esc(state||'idle')}">${stateNames[state]||'等待同步'}</span>`;}
+function disclaimer(firstUse=false){
+ const title='使用说明与免责声明';
+ const copy=`<p class="notice-copy">${esc(bootstrap.disclaimer)}</p>
+  <p class="notice-credit">版本 ${esc(bootstrap.disclaimer_version)} · <a class="credit-link" href="https://github.com/liuayueeryuan0313" target="_blank" rel="noopener noreferrer">© 2026 安稳 ↗</a></p>`;
+ const confirm=`<button class="button solid" data-action="ack-disclaimer">我已阅读，继续使用 ${icon('arrow')}</button>`;
+ if(firstUse&&!$('#auth').hidden){
+  const notice=$('#first-use');
+  notice.innerHTML=`<h1 id="welcome-title">欢迎使用课间</h1><h2>${title}</h2>${copy}${confirm}`;
+  $('.auth-box').hidden=true;
+  notice.hidden=false;
+  enterEffect(notice);
+  return;
+ }
+ modal(title,copy,firstUse?confirm:'',!firstUse);
+}
+function maybeFirstUseNotice(){
+ let seen=false;
+ try{seen=localStorage.getItem('koma.disclaimer.version')===bootstrap.disclaimer_version;}catch{}
+ if(!seen)disclaimer(true);
+}
+function acknowledgeDisclaimer(){
+ try{localStorage.setItem('koma.disclaimer.version',bootstrap.disclaimer_version);}catch{}
+ if($('#modal').open)return $('#modal').close();
+ const notice=$('#first-use');
+ notice.hidden=true;
+ notice.replaceChildren();
+ $('.auth-box').hidden=false;
+ enterEffect($('.auth-box'));
+ $('#auth-form [name=username]').focus({preventScroll:true});
+}
+function setWorkspaceVisible(signedIn){
+ $('#auth').hidden=signedIn;
+ $('#workspace').hidden=!signedIn;
+ $('#main-nav').hidden=!signedIn;
+ $('#account-menu').hidden=!signedIn;
+ $('#account-menu').open=false;
+ $('#loading').hidden=true;
+ clearInterval(clockTimer);
+ if(!signedIn){
+  drawPaperWheel($('.auth-story canvas'));
+  updateClock();
+  clockTimer=setInterval(updateClock,1000);
+ }
+}
+
+const beijingClock=Intl.DateTimeFormat?.('en-GB',{
+ timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+});
+const dayName=Intl.DateTimeFormat?.('zh-CN',{timeZone:'Asia/Shanghai',weekday:'long'});
+function updateClock(){
+ const now=new Date();
+ const date=dateISO(now);
+ $('#clock-date').dateTime=date;
+ $('#clock-date').textContent=date.slice(5).replace('-','.');
+ $('#clock-weekday').textContent=date.slice(0,4)+' 年　'+dayName.format(now);
+ $('#clock-time').textContent=beijingClock.format(now);
+}
+
+// A ring of paper leaves. Project each sheet once and animate the finished canvas.
+function drawPaperWheel(canvas){
+ if(!canvas||canvas.dataset.drawn)return;
+ const context=canvas.getContext('2d');
+ if(!context)return;
+ const {sin,cos,PI}=Math;
+ const tilt=.9;
+ const leaves=118;
+ const scale=canvas.width/5.2;
+ context.translate(canvas.width/2,canvas.height/2);
+ context.scale(scale,scale);
+ context.rotate(.36);
+ const sheets=Array.from({length:leaves},(_,index)=>{
+  const angle=2*PI*index/leaves;
+  const twist=angle+.2;
+  function project(u,v){
+   const radius=1.16+u*cos(twist)-v*sin(twist);
+   const height=u*sin(twist)+v*cos(twist);
+   return [radius*cos(angle),radius*sin(angle)*cos(tilt)-height*sin(tilt)];
+  }
+  return {
+   corners:[project(-.68,-.92),project(.68,-.92),project(.68,.92),project(-.68,.92)],
+   depth:1.16*sin(angle)*sin(tilt),angle
+  };
+ });
+ const pigment=value=>`rgb(${256*value},${48*value*value},${26*value*value})`;
+ const midpoint=([x,y],[u,v])=>[(x+u)/2,(y+v)/2];
+ context.lineJoin='round';
+ context.lineWidth=.008;
+ context.strokeStyle='rgba(255,130,83,.59)';
+ for(const {angle,corners,depth} of sheets.sort((a,b)=>a.depth-b.depth)){
+  const [a,b,c,d]=corners;
+  const shade=context.createLinearGradient(...midpoint(a,d),...midpoint(b,c));
+  const light=.73+.29*cos(angle-2.2)+.11*depth;
+  shade.addColorStop(0,pigment(light*.66));
+  shade.addColorStop(.55,pigment(light));
+  shade.addColorStop(1,pigment(light*1.2));
+  context.fillStyle=shade;
+  context.beginPath();
+  for(const [x,y] of corners)context.lineTo(x,y);
+  context.closePath();
+  context.fill();
+  context.stroke();
+ }
+ canvas.dataset.drawn='true';
+}
+
+function showAuth(){
+ $('#content').replaceChildren();
+ currentFeature='';
+ document.title='课间 · KOMA';
+ csrf='';
+ widgetRequest++;
+ widgetStatus=null;widgetError='';widgetBusy=false;
+ if($('#modal').open)$('#modal').close();
+ clearWidgetSecret();
+ page='overview';agendaDate='';calendarMonth='';showSevenDays=false;kindFilter='all';logFilter='school';subscriptionTab='ics';
+ adminUsers=[];
+ setWorkspaceVisible(false);
+ setAuthMode('login');
+ lastAnimatedPage='';
+ enterEffect($('.auth-story'),null,{duration:420});
+ enterEffect($('.auth-box'),null,{duration:340,delay:60,fill:'backwards'});
+ document.dispatchEvent?.(new Event('koma:render'));
+}
+function revealPassword(visible){
+ const toggle=$('.password-reveal');
+ $('#auth-form [name=password]').type=visible?'text':'password';
+ toggle.setAttribute('aria-label',visible?'隐藏密码':'显示密码');
+ toggle.setAttribute('aria-pressed',String(visible));
+ toggle.innerHTML=icon(visible?'eyeOff':'eye');
+}
+function setAuthMode(mode){
+ const changed=authMode!==mode;
+ authMode=mode;
+ const login=mode==='login',setup=mode==='setup';
+ $('[data-auth=login]').hidden=login;
+ $('[data-auth=register]').hidden=!login||!bootstrap.registration_open;
+ $('#setup-tab').hidden=!login||!bootstrap.setup_required;
+ $('#auth-switch').hidden=login&&!bootstrap.registration_open;
+ $('#auth-hint').textContent=login?'还没有课间账户？':'已有课间账户？';
+ $('#auth-title').textContent=login?'登录课间':setup?'设置管理员':'创建账户';
+ $('#auth-description').textContent=login?'登录后，可在设置中绑定学校账户。':setup?'使用一次性设置码创建首个管理员账户。':'用户名 3–32 个字符，密码至少 10 位。';
+ $('#auth-submit').innerHTML=(login?'登录':setup?'创建管理员':'创建账户')+icon('arrow');
+ revealPassword(false);
+ $('#consent-field').hidden=login;
+ $('#forgot-password').hidden=!login;
+ $('#register-recovery-hint').hidden=mode!=='register';
+ $('#setup-field').hidden=!setup;
+ $('#auth-error').textContent='';
+ const password=$('#auth-form [name=password]');
+ password.autocomplete=login?'current-password':'new-password';
+ password.minLength=login?0:10;
+ password.maxLength=256;
+ if(changed)enterEffect($('.auth-box'),null,{duration:200});
+}
+async function refresh(force=false){
+ if(polling)return;
+ polling=true;
+ const session=csrf;
+ try{
+  const next=await api('/api/dashboard');
+  if(session!==csrf)return;
+  const changed=JSON.stringify(next)!==JSON.stringify(data);
+  data=next;
+  if($('#workspace').hidden)return;
+  if(page==='settings')return updatePlatformStatuses();
+  if(!force&&['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
+  if(changed||force||renderedDate!==today())render();
+  else if(page==='overview'&&featuredMinute!==Math.floor(Date.now()/60000)){
+   featuredMinute=Math.floor(Date.now()/60000);
+   const feature=$('.featured');
+   const fresh=featuredLesson(agendaDate||today());
+   if(fresh!==currentFeature){
+    currentFeature=fresh;
+    feature.outerHTML=fresh;
+    drawPaperWheel($('.featured canvas'));
+   }
+  }
+ }finally{polling=false;}
+}
+function showWorkspace(){
+ setWorkspaceVisible(true);
+ week=currentWeek();
+ render();
+ updateVersionBadge();
+ if(!updateState)checkUpdates(false);
+}
+function pageHeading(title,description='',action=''){
+ return `<div class="page-heading"><div><h1>${title}</h1>${description?`<p>${description}</p>`:''}</div>${action}</div>`;
+}
+function kindMark(kind){
+ return `<span class="mark ${kind}" aria-hidden="true"></span>`;
+}
 function sourceCard(kind){
- const state=data.states[kind]||{state:'idle',enabled:false,warning:''},settings=data.settings,calendar=data.calendars[kind],busy=['running','queued'].includes(state.state);
- const identity=state.identity_name||data.user.student_name||'尚未取得学校姓名';const id=state.identity_id||settings.student_id||'尚未设置学号';
- const indexLabel={teaching:'01 / TEACHING',lab:'02 / LABORATORY',exam:'03 / EXAMINATION'}[kind]||'';
- const desc={teaching:'日常课程，按教学周次整理。',lab:'每一个实验项目，单独保留。',exam:'考试时间、考场与座位号，精确到分钟。'}[kind]||'';
- const countUnit=kind==='exam'?'场考试':'课次';
- const modeHtml=kind==='teaching'
-  ?`<select id="quick-mode" aria-label="教学课表来源"><option value="auto" ${settings.mode==='auto'?'selected':''}>App 优先 · token失效转教务</option><option value="app" ${settings.mode==='app'?'selected':''}>仅使用校园 App</option><option value="jw" ${settings.mode==='jw'?'selected':''}>仅使用教务系统</option></select>`
-  :kind==='lab'?'学生服务大厅统一门户 · 与 App 共用密码':'正方教务系统 · 与教学教务共用密码';
- const syncLabel=kind==='teaching'?'教学':kind==='lab'?'实验':'考试';
- return `<article class="source-card ${kind==='lab'?'lab':kind==='exam'?'exam':''}"><div class="card-heading"><span class="card-index">${indexLabel}</span>${badge(state.state)}</div><div class="source-title"><h3>${kindNames[kind]}</h3><span class="source-count">${calendar?.occurrences??'—'}<small>${countUnit}</small></span></div><p class="source-description">${desc}</p><div class="source-mode">${icon(kind==='teaching'?'refresh':kind==='exam'?'clock':'lock')}${modeHtml}</div>${state.warning?`<div class="warning-box ${state.state==='error'?'error':''}">${icon('alert')}<span>${esc(state.warning)}</span></div>`:''}<dl class="source-meta"><div><dt>学校姓名 / 用户名</dt><dd>${esc(identity)}</dd></div><div><dt>学号</dt><dd>${esc(id)}</dd></div><div><dt>上次学校同步成功</dt><dd>${fmt(state.last_success,true)}</dd></div><div><dt>下次学校自动同步</dt><dd>${state.enabled?fmt(state.next_run,true):'自动更新未开启'}</dd></div><div><dt>当前成功来源</dt><dd>${esc(sourceNames[state.active_source]||'尚未拉取')}</dd></div><div><dt>最近学校拉取尝试</dt><dd>${state.last_attempt?fmt(state.last_attempt,true):'尚未尝试'}</dd></div></dl><div class="source-bottom"><button class="button small" data-action="sync" data-scope="${kind}" ${busy?'disabled':''}>${icon('refresh',busy?'spin':'')}${busy?'正在同步':'同步'+syncLabel}</button>${kind==='teaching'&&settings.mode!=='jw'?`<button class="text-button" data-action="app-init">${settings.has_app_token?'重新获取 App token':'获取 App token'}</button>`:`<button class="text-button" data-page="logs">学校拉取记录 ↗</button>`}</div></article>`;
+ const state=data.states[kind]||{state:'idle'};
+ const settings=data.settings;
+ const calendar=data.calendars[kind];
+ const busy=['running','queued'].includes(state.state);
+ const identity=state.identity_name||data.user.student_name||'未获取';
+ const id=state.identity_id||settings.student_id||'未设置';
+ const mode=kind==='teaching'
+  ?`<label>教学课表来源<select id="quick-mode">
+    <option value="auto" ${settings.mode==='auto'?'selected':''}>App 优先，Token 失效时转教务</option>
+    <option value="app" ${settings.mode==='app'?'selected':''}>仅使用校园 App</option>
+    <option value="jw" ${settings.mode==='jw'?'selected':''}>仅使用教务系统</option>
+   </select></label>`
+  :kind==='lab'?'学生服务大厅统一门户 · 与 App 共用密码':'正方教务系统 · 与教学课表共用教务密码';
+ const lastSync=state.last_success?fmt(state.last_success,true):'尚未更新';
+ return `<article class="source">
+   <div class="source-row">
+    <button class="source-toggle" data-action="toggle-source" data-scope="${kind}"
+            aria-expanded="false" aria-controls="source-${kind}">
+     ${kindMark(kind)}
+     <span class="source-label"><strong>${kindNames[kind]}</strong><small>${lastSync}</small></span>
+     <span class="badge ${esc(state.state)}">${stateNames[state.state]||'等待同步'}</span>${icon('down')}
+    </button>
+    <button class="icon-button" data-action="sync" data-scope="${kind}" title="同步${kindNames[kind]}"
+            aria-label="同步${kindNames[kind]}" ${busy?'disabled':''}>${icon('refresh',busy?'spin':'')}</button>
+   </div>
+   ${state.warning?`<div class="warning-box ${state.state==='error'?'error':''}">${icon('alert')}<span>${esc(state.warning)}</span></div>`:''}
+   <div class="source-detail" id="source-${kind}" hidden>
+    <div class="source-mode">${mode}</div>
+    <dl class="source-meta">
+     <div><dt>学校姓名</dt><dd>${esc(identity)}</dd></div>
+     <div><dt>学号</dt><dd>${esc(id)}</dd></div>
+     <div><dt>学期总计</dt><dd>${calendar?.occurrences??'—'} ${kind==='exam'?'场考试':'课次'}</dd></div>
+     <div><dt>成功来源</dt><dd>${esc(sourceNames[state.active_source]||'尚未拉取')}</dd></div>
+     <div><dt>最近尝试</dt><dd>${state.last_attempt?fmt(state.last_attempt,true):'尚未尝试'}</dd></div>
+     <div><dt>上次成功</dt><dd>${lastSync}</dd></div>
+     <div><dt>下次自动同步</dt><dd>${state.enabled?fmt(state.next_run,true):'未开启'}</dd></div>
+    </dl>
+    <div class="source-bottom">
+     <button class="text-button" data-page="logs">查看同步记录 ${icon('arrow')}</button>
+     ${kind==='teaching'&&settings.mode!=='jw'?`<button class="text-button" data-action="app-init">${settings.has_app_token?'重新获取 App Token':'获取 App Token'}</button>`:''}
+    </div>
+   </div>
+  </article>`;
 }
 function examCountdown(dateText){
  const diff=Math.round((new Date(dateText+'T00:00:00+08:00')-new Date(today()+'T00:00:00+08:00'))/86400000);
@@ -91,43 +356,308 @@ function examCountdown(dateText){
  if(diff<=7)return {label:diff+' 天后',cls:'soon'};
  return {label:diff+' 天后',cls:''};
 }
-function agendaRows(rows){return rows.map(row=>{const weekday=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',weekday:'short'}).format(new Date(row.date+'T12:00:00+08:00'));const detail=row.kind==='exam'?[row.location,row.examName,row.examMode].filter(Boolean).join(' · '):[row.location,row.teacher].filter(Boolean).join(' · ');const kindCls=row.kind==='lab'?'lab':row.kind==='exam'?'exam':'';const kindTxt=row.kind==='lab'?'实验':row.kind==='exam'?'考试':'教学';return `<div class="agenda-row"><div class="agenda-date"><strong>${row.date.slice(5).replace('-',' / ')}</strong>${weekday}</div><div class="agenda-time">${row.startLocal.slice(11,16)}<br>${row.endLocal.slice(11,16)}</div><div class="agenda-course"><strong>${esc(row.name)}</strong><small>${esc(detail)}</small></div><div class="agenda-kind"><span class="kind-label ${kindCls}">${kindTxt}</span></div></div>`}).join('');}
-function examListRows(rows){return rows.map(row=>{const weekday=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',weekday:'short'}).format(new Date(row.date+'T12:00:00+08:00'));const cd=examCountdown(row.date);const meta=[row.location||'考场待定',row.campus,row.examName,row.examMode].filter(Boolean).join(' · ');return `<button type="button" class="agenda-row exam-row" data-action="edit-lesson" data-kind="exam" data-id="${esc(row.occurrenceId)}" aria-label="查看或编辑 ${esc(row.name)}"><div class="agenda-date"><strong>${row.date.slice(5).replace('-',' / ')}</strong>${weekday} · 第${row.week}周</div><div class="agenda-time">${row.startLocal.slice(11,16)}<br>${row.endLocal.slice(11,16)}</div><div class="agenda-course"><strong>${esc(row.name)}</strong><small>${esc(meta)}</small></div><div class="agenda-kind"><span class="exam-countdown ${cd.cls}">${cd.label}</span></div></button>`}).join('');}
+function agendaRows(rows,{dates=false,countdown=false}={}){
+ return rows.map(row=>{
+  const weekday=dayName.format(shifted(row.date,0)).replace('星期','周');
+  const time=row.startLocal.slice(11,16);
+  const detail=row.kind==='exam'
+    ?[row.location||'考场待定',row.campus,row.examName,row.examMode]
+    :[row.location,row.teacher,row.projectName!==row.name?row.projectName:''];
+  const meta=detail.filter(Boolean).join(' · ');
+  const cd=countdown?examCountdown(row.date):null;
+  return `<button type="button" class="agenda-row ${row.kind}" data-action="edit-lesson"
+       data-kind="${row.kind}" data-id="${esc(row.occurrenceId)}" aria-haspopup="dialog">
+    ${dates?`<span class="agenda-date">${row.date.slice(5).replace('-','.')}<small>${weekday}${countdown?' · 第'+row.week+'周':''}</small></span>`:''}
+    <span class="agenda-time">${time}<small>${row.endLocal.slice(11,16)}</small></span>
+    <span class="agenda-course"><strong>${esc(row.name)}</strong>
+     ${meta?`<small>${row.location?icon('place'):''}${esc(meta)}</small>`:''}
+     ${row.conflictFields?.length||row.timeOverlap?`<small class="pending">${row.timeOverlap?'时间重叠':'待核对'}</small>`:''}
+    </span>
+    ${cd?`<span class="exam-countdown ${cd.cls}">${cd.label}</span>`:`<span class="kind-label">${kindMark(row.kind)}${shortKind[row.kind]}</span>`}
+    ${icon('chevron')}
+   </button>`;
+ }).join('');
+}
 function upcomingExamsSection(){
- const exams=data.occurrences.filter(row=>row.kind==='exam'&&row.date>=today());
+ const exams=data.occurrences.filter(row=>row.kind==='exam');
+ const upcoming=exams.filter(row=>row.date>=today()).slice(0,6);
  if(!exams.length)return '';
- return `<div class="section-title"><h2>近期考试</h2><button class="text-button" data-action="view-exams">全部 ${data.occurrences.filter(r=>r.kind==='exam').length} 场考试 ↗</button></div><section class="agenda exam-list">${examListRows(exams.slice(0,6))}</section>`;
+ const rows=upcoming.map(row=>{
+  const cd=examCountdown(row.date);
+  return `<button type="button" class="exam-row" data-action="edit-lesson" data-kind="exam" data-id="${esc(row.occurrenceId)}" aria-haspopup="dialog">
+    <span class="exam-day">${row.date.slice(5).replace('-','.')}</span>
+    <span><strong>${esc(row.name)}</strong><small>${row.startLocal.slice(11,16)}–${row.endLocal.slice(11,16)} · ${esc(row.location||'考场待定')}</small></span>
+    <span class="exam-countdown ${cd.cls}">${cd.label}</span>
+   </button>`;
+ }).join('');
+ return `<section class="exams ruled">
+   <div class="section-title"><h2>近期考试</h2><button class="text-button" data-action="view-exams">全部 ${exams.length} 场 ${icon('arrow')}</button></div>
+   ${rows||'<p class="muted">本学期考试已结束</p>'}
+  </section>`;
 }
+function monthCalendar(){
+ const current=today();
+ const selected=agendaDate||current;
+ const first=(calendarMonth||selected.slice(0,7))+'-01';
+ const month=Number(first.slice(5,7));
+ const mondayOffset=(new Date(first+'T00:00:00Z').getUTCDay()+6)%7;
+ const counts=new Map();
+ for(const {date} of data.occurrences)counts.set(date,(counts.get(date)||0)+1);
+ const tabStop=selected.slice(0,7)===first.slice(0,7)?selected:first;
+ const dates=Array.from({length:42},(_,i)=>{
+  const date=dateISO(shifted(first,i-mondayOffset));
+  const outside=Number(date.slice(5,7))!==month;
+  const count=counts.get(date)||0;
+  return `<button type="button" data-action="agenda-date" data-date="${date}" tabindex="${tabStop===date?0:-1}"
+    class="calendar-date ${outside?'outside':''} ${count?'occupied':''}"
+    aria-label="${date}，${count} 项安排" aria-pressed="${date===selected}" ${date===current?'aria-current="date"':''}>
+     <span>${Number(date.slice(8))}</span>
+   </button>`;
+ });
+ return `<div class="calendar-bar">
+    <h2>${first.slice(0,4)} 年 ${month} 月</h2>
+    <div>
+     <button class="icon-button" data-action="prev-month" aria-label="上个月">${icon('chevron','back')}</button>
+     <button class="text-button" data-action="agenda-date" data-date="${today()}">今天</button>
+     <button class="icon-button" data-action="next-month" aria-label="下个月">${icon('chevron')}</button>
+    </div>
+   </div>
+   <div class="month-grid">
+    ${[...'一二三四五六日'].map(day=>`<span>${day}</span>`).join('')}
+    ${dates.join('')}
+   </div>`;
+}
+function featuredLesson(date){
+ const now=new Date();
+ const time=beijingClock.format(now);
+ const current=today();
+ const rows=data.occurrences.filter(row=>row.date===date);
+ const upcoming=rows.find(row=>date>current||(date===current&&row.endLocal.slice(11,19)>time));
+ const nextDay=date===current&&!upcoming?data.occurrences.find(row=>row.date>current):null;
+ const row=upcoming||nextDay||rows.at(-1);
+ const firstUse=!data.settings.student_id&&!data.occurrences.length;
+ let label=date===current?'今日安排':'当日安排';
+ let title=firstUse?'连接学校账户':'当天没有安排';
+ let action=firstUse?'data-page="settings"':'data-action="new-lesson"';
+ let details=firstUse?'设置学号与同步来源':'手动添加课程或考试';
+ if(row){
+  const exam=row.kind==='exam';
+  const active=upcoming&&date===current&&row.startLocal.slice(11,19)<=time;
+  if(active)label='正在进行';
+  else if(!upcoming&&!nextDay)label=date===current?'今日已结束':'当日最后一项';
+  else if(date===current)label=exam?'下一场考试':'下一节课';
+  else label='当日第一项';
+  title=row.name;
+  action=`data-action="edit-lesson" data-kind="${row.kind}" data-id="${esc(row.occurrenceId)}" aria-haspopup="dialog"`;
+  const location=row.location||(exam?'考场待定':'');
+  if(nextDay)label+='  ·  '+Number(row.date.slice(5,7))+' 月 '+Number(row.date.slice(8))+' 日';
+  details=`<span>${icon('clock')}${row.startLocal.slice(11,16)} – ${row.endLocal.slice(11,16)}</span>
+   ${location?`<span>${icon('place')}${esc(location)}</span>`:''}`;
+ }
+ return `<button type="button" class="featured" ${action}>
+   <span class="feature-copy">
+    <span class="feature-label">${label}</span>
+    <strong>${esc(title)}</strong>
+    <span class="feature-details">${details}</span>
+   </span>
+   <canvas class="paper-wheel" width="844" height="844" aria-hidden="true"></canvas>
+   <span class="feature-open">${icon('diagonal')}</span>
+  </button>`;
+}
+function agenda(){
+ const start=agendaDate||today();
+ const end=dateISO(shifted(start,showSevenDays?6:0));
+ const rows=data.occurrences.filter(row=>row.date>=start&&row.date<=end);
+ const caption=start===today()?'今日安排':'当日安排';
+ const seven=start===today()?'未来七天':'连续七天';
+ return `<div class="section-title">
+    <div class="agenda-actions">
+     <button data-action="agenda-range" data-range="day" aria-pressed="${!showSevenDays}">${caption}</button>
+     <button data-action="agenda-range" data-range="week" aria-pressed="${showSevenDays}">${seven}</button>
+    </div>
+    <button class="text-button" data-action="full-timetable">完整课表 ${icon('arrow')}</button>
+   </div>
+   <div class="agenda ${showSevenDays?'with-dates':''}">${rows.length?agendaRows(rows,{dates:showSevenDays}):
+    `<div class="empty">${icon('calendar')}${showSevenDays?'这七天暂无课程或考试':'当天暂无课程或考试'}
+      <button class="text-button" data-action="new-lesson">${icon('plus')}新增安排</button></div>`}</div>`;
+}
+let renderedDate='',featuredMinute=0,currentFeature='';
 function overview(){
- const end=dateISO(shifted(today(),7)),upcoming=data.occurrences.filter(row=>row.date>=today()&&row.date<end).slice(0,10),running=Object.values(data.states).some(s=>['running','queued'].includes(s.state));
- const name=data.user.student_name||data.user.username;
+ const running=Object.values(data.states).some(s=>['running','queued'].includes(s.state));
  const combined=data.calendars.combined;
- return `<section class="hero"><div><span class="eyebrow">YOUR DAYS, IN GOOD ORDER</span><h1>${esc(name)}的课间。</h1><p>第 ${currentWeek()} 教学周 <span style="padding:0 8px">/</span> ${esc(data.settings.config.term)} 学期</p><div class="hero-actions"><button class="button primary" data-action="sync" data-scope="all" ${running?'disabled':''}>${icon('refresh',running?'spin':'')}${running?'正在向学校同步':'同步全部课表'}</button><button class="button" data-page="subscriptions">订阅日历 ${icon('arrow')}</button></div></div><span class="date-stamp">日々の余白</span><button class="hero-cat ${running?'syncing':''}" data-action="cat" aria-label="和纸猫打个招呼"><img data-cat-follow src="/mascot.svg" alt="抱着课本的纸猫"><span class="cat-caption">纸猫 · ${running?'正在整理课表':'今天也从容一点'}</span></button></section><div class="section-title"><h2>三份课表，各有归处。</h2><button class="text-button" data-page="settings">管理同步设置 ↗</button></div><div class="sources-grid">${sourceCard('teaching')}${sourceCard('lab')}${sourceCard('exam')}</div><div data-shared-sync-notice>${sharedSyncNotice()}</div><div data-shared-jw-notice>${sharedJwSyncNotice()}</div><div class="hint-strip"><span>${icon('link')}${combined?`聚合订阅已就绪，共 ${combined.occurrences} 项安排。`:'课表首次同步成功后，会自动生成聚合订阅。'}${combined?.overlaps?` 发现 ${combined.overlaps} 处时间重叠，请核对。`:''}</span><button class="text-button" data-page="subscriptions">查看订阅 ↗</button></div>${upcomingExamsSection()}<div class="section-title"><h2>接下来七天</h2><button class="text-button" data-page="timetable">完整课表 ↗</button></div><section class="agenda">${upcoming.length?agendaRows(upcoming):`<div class="empty">${icon('book')}${data.occurrences.length?'这几天暂时没有课程安排。':'还没有课表。先在账户与同步中保存学校账户，再同步课表。'}</div>`}</section>`;
+ const config=data.settings.config;
+ const school=config.school_profile==='custom'?config.school_custom?.name:'山东理工大学';
+ const date=agendaDate||today();
+ const [year,month,day]=date.split('-');
+ const inTerm=date>=config.week1_monday&&date<dateISO(shifted(config.week1_monday,config.maxWeekNumber*7));
+ const period=inTerm?'第 '+weekOf(date)+' 教学周':'学期外';
+ featuredMinute=Math.floor(Date.now()/60000);
+ currentFeature=featuredLesson(date);
+ return `<header class="overview-heading">
+   <div class="date-title">
+    <h1 aria-label="${year}年${month}月${day}日">${Number(month)}<span>月</span>${Number(day)}<span>日</span></h1>
+    <span class="weekday">${dayName.format(shifted(date,0))}</span>
+    <span class="period">${period}</span>
+   </div>
+   <div class="hero-actions">
+    <button class="button" data-page="subscriptions">${icon('link')}订阅日历</button>
+    <button class="button solid" aria-label="同步全部课表" data-action="sync" data-scope="all" ${running?'disabled':''}>
+     ${icon('refresh',running?'spin':'')}<span>${running?'正在同步':'同步'}<span class="desktop-only">${running?'':'全部课表'}</span></span>
+    </button>
+   </div>
+  </header>
+  <div class="overview-grid">
+   <section class="calendar-panel" aria-label="选择日程日期">
+    <button class="mobile-month" data-action="toggle-month" aria-expanded="false" aria-controls="month-calendar">
+     ${icon('calendar')}${year} 年 ${Number(month)} 月 ${icon('down')}
+    </button>
+    <div id="month-calendar">${monthCalendar()}</div>
+    <div class="calendar-caption">${esc(school)}<span>${termLabel(config.term)}</span></div>
+   </section>
+   <div class="schedule-column">
+    ${currentFeature}
+    <section id="agenda">${agenda()}</section>
+    ${upcomingExamsSection()}
+   </div>
+   <section class="sync-panel">
+    <div class="section-title"><h2>课表同步</h2><button class="text-button" data-action="sync-settings">${icon('settings')}设置</button></div>
+    ${kinds.map(sourceCard).join('')}
+    <div data-shared-sync-notice>${sharedSyncNotice()}</div>
+    <div data-shared-jw-notice>${sharedJwSyncNotice()}</div>
+    <button class="combined-link" data-page="subscriptions">${icon('link')}<span>${combined?`聚合课表 · 共 ${combined.occurrences} 项安排`:'首次同步后生成聚合订阅'}</span>${icon('arrow')}</button>
+    ${combined?.overlaps?`<button class="warning-box" data-action="overlaps">${icon('alert')}${combined.overlaps} 处时间重叠，查看安排 ${icon('arrow')}</button>`:''}
+   </section>
+  </div>`;
 }
-function filters(active,attr,values){return `<div class="filters">${values.map(([value,label])=>`<button class="filter ${active===value?'active':''}" data-${attr}="${value}">${label}</button>`).join('')}</div>`;}
+function filters(active,attr,values){
+ return `<div class="filters">${values.map(([value,label])=>`<button class="filter" aria-pressed="${active===value}" data-${attr}="${value}">${label}</button>`).join('')}</div>`;
+}
+function lessonTile(row){
+ const exam=row.kind==='exam';
+ const flags=[];
+ if(row.conflictFields?.length)flags.push('待核对');
+ else if(row.origin==='manual')flags.push('手动新增');
+ else if(row.origin==='override')flags.push('已修改');
+ if(row.timeOverlap)flags.push('时间重叠');
+ const meta=exam?[row.location||'考场待定',[row.examName,row.examMode].filter(Boolean).join(' · ')]
+  :[row.location,[row.teacher,`第 ${row.startPeriod}–${row.endPeriod} 节`].filter(Boolean).join(' · ')];
+ return `<button type="button" class="lesson ${row.kind}" data-action="edit-lesson" data-kind="${row.kind}"
+             data-id="${esc(row.occurrenceId)}" aria-haspopup="dialog" aria-expanded="${editingLessonKey===row.kind+':'+row.occurrenceId}">
+   <span class="lesson-time">${row.startLocal.slice(11,16)}–${row.endLocal.slice(11,16)}</span>
+   <strong>${esc(row.name)}</strong>
+   <span class="lesson-location">${meta.filter(Boolean).map(esc).join('<br>')}</span>
+   <span class="kind-label">${kindMark(row.kind)}${shortKind[row.kind]}
+     ${flags.length?`<small class="${row.conflictFields?.length||row.timeOverlap?'pending':''}">${flags.join(' · ')}</small>`:''}
+   </span>
+  </button>`;
+}
 function timetable(){
- const start=dateISO(shifted(data.settings.config.week1_monday,(week-1)*7));
- let html=pageHeading('YOUR WEEK AT A GLANCE','课表一览。','教学、实验与考试使用不同标记；时间均为北京时间。');
+ const config=data.settings.config;
+ week=Math.max(1,Math.min(week,config.maxWeekNumber));
+ const start=dateISO(shifted(config.week1_monday,(week-1)*7));
+ const end=dateISO(shifted(start,6));
+ const create=`<button type="button" class="button solid lesson-create" data-action="new-lesson" aria-label="手动新建课程或考试"
+    aria-haspopup="dialog" aria-expanded="${editingLessonKey==='new'}">${icon('plus')}新增安排</button>`;
  const conflicts=data.occurrences.filter(r=>r.conflictFields?.length);
- if(conflicts.length)html+=`<section class="conflict-summary"><strong>${conflicts.length} 次课程安排待核对</strong><p>学校安排有变更，已保留你的修改。点击下方课程比较并选择。</p><div>${conflicts.map(r=>`<button class="button small" data-action="edit-lesson" data-kind="${r.kind}" data-id="${esc(r.occurrenceId)}">${esc(r.name)} · ${esc(r.date)}</button>`).join('')}</div></section>`;
- html+=`<div class="week-controls"><div class="week-select"><button class="icon-button" data-action="prev-week" aria-label="上一周">←</button><select id="week-select" aria-label="教学周">${Array.from({length:data.settings.config.maxWeekNumber},(_,i)=>`<option value="${i+1}" ${week===i+1?'selected':''}>第 ${i+1} 教学周</option>`).join('')}</select><button class="icon-button" data-action="next-week" aria-label="下一周">→</button><button class="text-button muted" data-action="current-week">本周</button></div>${filters(kindFilter,'kind-filter',[['all','全部'],['teaching','教学'],['lab','实验'],['exam','考试']])}</div>`;
+ let html=pageHeading('我的课表',termLabel(config.term)+'　/　'+start.slice(5).replace('-','.')+' – '+end.slice(5).replace('-','.'),create);
+ if(conflicts.length)html+=`<section class="conflict-summary">
+   <strong>${conflicts.length} 次课程安排待核对</strong><p>学校安排有变更，已保留你的修改。点击课程比较并选择。</p>
+   <div>${conflicts.map(r=>`<button class="button small" data-action="edit-lesson" data-kind="${r.kind}" data-id="${esc(r.occurrenceId)}">${esc(r.name)} · ${esc(r.date)}</button>`).join('')}</div>
+  </section>`;
+ html+=`<div class="week-controls">
+   <div class="week-select">
+    <button class="icon-button" data-action="prev-week" aria-label="上一周" ${week===1?'disabled':''}>${icon('chevron','back')}</button>
+    <select id="week-select" aria-label="教学周">
+     ${Array.from({length:config.maxWeekNumber},(_,i)=>`<option value="${i+1}" ${week===i+1?'selected':''}>第 ${i+1} 教学周</option>`).join('')}
+    </select>
+    <button class="icon-button" data-action="next-week" aria-label="下一周" ${week===config.maxWeekNumber?'disabled':''}>${icon('chevron')}</button>
+    <button class="button small" data-action="current-week">本周</button>
+   </div>
+   ${filters(kindFilter,'kind-filter',[['all','全部'],['teaching','教学'],['lab','实验'],['exam','考试']])}
+  </div>`;
  if(kindFilter==='exam'){
-  const allExams=data.occurrences.filter(r=>r.kind==='exam');
-  html+=`<section class="agenda exam-list exam-term-list">${allExams.length?examListRows(allExams):`<div class="empty">${icon('clock')}本学期暂无考试安排。请先同步考试课表，或点击右下角手动添加。</div>`}</section>`;
+  const exams=data.occurrences.filter(r=>r.kind==='exam');
+  html+=`<section class="agenda with-dates exam-list"><h2>本学期考试</h2>
+    ${exams.length?agendaRows(exams,{dates:true,countdown:true}):`<div class="empty">${icon('clock')}本学期暂无考试安排。可同步考试课表或手动添加。</div>`}
+   </section>`;
  }
- html+=`<div class="week-grid-wrap"><div class="week-grid">`;
- for(let day=0;day<7;day++){
-  const date=dateISO(shifted(start,day)),rows=data.occurrences.filter(r=>r.date===date&&(kindFilter==='all'||r.kind===kindFilter));
-  html+=`<section class="day-column ${date===today()?'today':''}"><div class="day-heading"><span>周${'一二三四五六日'[day]}</span><strong>${date.slice(8)}</strong></div>${rows.map(r=>{const cls=r.kind==='lab'?'lab':r.kind==='exam'?'exam':'';const label=r.kind==='lab'?'<span class="lesson-label">LAB / 实验</span>':r.kind==='exam'?'<span class="lesson-label">EXAM / 考试</span>':'';const meta=r.kind==='exam'?`${esc(r.location||'考场待定')}${r.examName?'<br>'+esc(r.examName):''}${r.examMode?'<br>'+esc(r.examMode):''}`:`${esc(r.location)}<br>${esc(r.teacher||'')}<br>第 ${r.startPeriod}–${r.endPeriod} 节`;return `<button type="button" class="lesson ${cls}" data-action="edit-lesson" data-kind="${r.kind}" data-id="${esc(r.occurrenceId)}" aria-label="修改 ${esc(r.name)} 本次安排" aria-haspopup="dialog" aria-expanded="${editingLessonKey===r.kind+':'+r.occurrenceId}">${label}<span class="lesson-status ${r.conflictFields?.length?'pending':''}">${r.conflictFields?.length?'待核对':r.origin==='manual'?'手动新增':r.origin==='override'?'已修改':''}</span>${r.timeOverlap?'<span class="lesson-status pending">时间重叠</span>':''}<span class="lesson-time">${r.startLocal.slice(11,16)} – ${r.endLocal.slice(11,16)}</span><span class="lesson-title">${esc(r.name)}</span><span class="lesson-location">${meta}</span></button>`;}).join('')||'<div class="no-lesson">今日留白</div>'}</section>`;
- }
- return html+`</div></div><button type="button" class="lesson-create" data-action="new-lesson" aria-label="手动新建课程或考试" aria-haspopup="dialog" aria-expanded="${editingLessonKey==='new'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><p class="help-note">课表以学校实际安排为准。单双周按源数据精确展开；实验按具体项目与周次保留；考试按精确起止时间与考场座号呈现。</p>`;
+ const rows=data.occurrences.filter(row=>row.date>=start&&row.date<=end&&(kindFilter==='all'||row.kind===kindFilter));
+ const startTime=row=>row.startLocal.slice(11,16);
+ const slots=[...new Set(rows.map(startTime))].sort();
+ const times=slots.map(time=>`<time class="time-marker">${time}</time>`).join('');
+ const axis=times?`<div class="time-axis"><span>开始</span>${times}</div>`:'';
+ const days=Array.from({length:7},(_,day)=>{
+  const date=dateISO(shifted(start,day));
+  const entries=rows.filter(row=>row.date===date);
+  const cells=slots.map(time=>{
+   const lessons=entries.filter(row=>startTime(row)===time);
+   return `<div class="lesson-slot">${lessons.map(lessonTile).join('')}</div>`;
+  });
+  return `<section class="day-column ${date===today()?'today':''}">
+    <h2 class="day-heading"><span>周${'一二三四五六日'[day]}</span><strong>${date.slice(8)}</strong></h2>
+    <div class="day-schedule">${cells.join('')}${entries.length?'':'<div class="no-lesson">无安排</div>'}</div>
+   </section>`;
+ });
+ return html+`<div class="week-grid" style="--slots:${slots.length+1}">${axis}${days.join('')}</div><p class="help-note">点击安排可查看或编辑。时间均为北京时间，课程与考试以学校公布的安排为准。</p>`;
 }
-function subscriptionInstructions(){return `<section class="import-guide"><div class="section-title"><h2>把课表带到手机</h2><small>订阅会更新 · 文件导入为一次性副本</small></div><div class="import-grid"><article class="panel"><span class="eyebrow">01 / APPLE</span><h3>iPhone / iPad</h3><ol><li>复制上方需要的订阅地址，通常选择聚合课表。</li><li>打开“日历”App，进入“日历”列表，选择“添加日历” → “添加订阅日历”。</li><li>粘贴地址，按系统提示查找并完成订阅。不同系统版本按钮名称可能略有区别。</li></ol><p>Mac：在“日历”中选择“文件” → “新建日历订阅”，粘贴相同地址。</p><a class="about-link" href="https://support.apple.com/zh-cn/guide/iphone/iph3d1110d4/ios" target="_blank" rel="noopener noreferrer">Apple 官方说明 ↗</a></article><article class="panel"><span class="eyebrow">02 / ANDROID</span><h3>安卓</h3><ol><li>日历 App 支持“从网址订阅 / 网络日历”时，直接粘贴上方地址。</li><li>没有订阅入口时，可使用 ICSx⁵ 添加订阅地址，并设置刷新间隔。</li><li>允许日历权限后，在系统日历或常用日历 App 中勾选这份订阅；需要时允许后台同步。</li></ol><p>打开下载的 .ics 文件导入，只保存当时的课表，不会持续更新。</p><a class="about-link" href="https://icsx5.bitfire.at/" target="_blank" rel="noopener noreferrer">ICSx⁵ 官方说明 ↗</a></article></div><p class="help-note">手机须能访问订阅地址。局域网地址需要连接同一网络；仅导入文件不具备订阅更新能力。已订阅聚合课表时，无需再订阅教学与实验，避免重复显示。</p></section>`;}
-function subscriptions(){return pageHeading('CALENDARS THAT STAY WITH YOU','订阅你的日常。','选择订阅方式，将课程安排放进常用日历。')+`<div class="subscription-tabs" role="tablist" aria-label="日历订阅方式"><button id="ics-tab" role="tab" aria-controls="ics-panel" aria-selected="${subscriptionTab==='ics'}" tabindex="${subscriptionTab==='ics'?0:-1}" data-subscription-tab="ics">ICS 订阅</button><button id="caldav-tab" role="tab" aria-controls="caldav-panel" aria-selected="${subscriptionTab==='caldav'}" tabindex="${subscriptionTab==='caldav'?0:-1}" data-subscription-tab="caldav">CalDAV 订阅</button></div><section id="ics-panel" role="tabpanel" aria-labelledby="ics-tab" ${subscriptionTab==='ics'?'':'hidden'}>${icsSubscriptions()}<section id="widget-token-panel" aria-label="小组件 Token 管理" aria-live="polite">${widgetTokenCard()}</section>${subscriptionInstructions()}</section><section id="caldav-panel" role="tabpanel" aria-labelledby="caldav-tab" ${subscriptionTab==='caldav'?'':'hidden'}><div class="caldav-placeholder panel">${icon('clock')}<span class="eyebrow">CALDAV</span><h2>正在开发，敬请期待。</h2><p>目前可使用 ICS 订阅课表。</p></div></section>`;}
-function icsSubscriptions(){return `<div class="subscription-grid">${['combined','teaching','lab','exam'].map((kind,i)=>{const cal=data.calendars[kind];const unit=kind==='exam'?' 场考试 · ':kind==='combined'?' 项安排 · ':' 课次 · ';return `<article class="subscription-card"><div><span class="eyebrow">0${i+1} / ${{combined:'TOGETHER',teaching:'TEACHING',lab:'LABORATORY',exam:'EXAMINATION'}[kind]}</span><h2>${kindNames[kind]}</h2><p>${cal?cal.occurrences+unit+fmt(cal.updated_at,true):'首次同步成功后可用'}</p></div><div><div class="subscription-link">${esc(data.links[kind]||'')}</div><div class="subscription-actions"><div><button class="button small primary" data-action="copy-link" data-kind="${kind}" ${cal?'':'disabled'}>${icon('copy')}复制订阅地址</button><a class="button small" ${cal?`href="${esc(data.links[kind])}" download="${kind}.ics"`:'aria-disabled="true"'}>${icon('download')}下载 .ics</a></div><button class="text-button" data-action="rotate-link" data-kind="${kind}">更换私密链接</button></div></div></article>`}).join('')}</div><div class="help-note">添加方式：在日历应用中选择“添加订阅日历”，粘贴链接。订阅会读取最新成功版本；下载文件后导入属于一次性副本。<br>学校自动同步由本服务执行，日历客户端何时刷新由客户端决定。链接持有者可读取课表，请只保留在自己的设备中。</div>`;}
+function subscriptionInstructions(){
+ return `<details class="subscription-guide">
+   <summary>如何在手机上订阅课表？ ${icon('down')}</summary>
+   <div class="guide-grid">
+    <article><h3>iPhone / iPad</h3>
+     <ol><li>复制需要的订阅地址，通常选择聚合课表。</li><li>打开“日历”App，在“日历”列表选择“添加日历” → “添加订阅日历”。</li><li>粘贴地址，按提示完成订阅。</li></ol>
+     <p>Mac 用户在“日历”中选择“文件” → “新建日历订阅”，粘贴相同地址。</p>
+     <a class="about-link" href="https://support.apple.com/zh-cn/guide/iphone/iph3d1110d4/ios" target="_blank" rel="noopener noreferrer">Apple 官方说明 ↗</a>
+    </article>
+    <article><h3>Android</h3>
+     <ol><li>在日历应用选择“从网址订阅”或“网络日历”，粘贴地址。</li><li>也可用 ICSx⁵ 添加订阅地址，设置刷新间隔。</li><li>允许日历权限后，在日历应用中勾选订阅。需要时开启后台同步。</li></ol>
+     <a class="about-link" href="https://icsx5.bitfire.at/" target="_blank" rel="noopener noreferrer">ICSx⁵ 官方说明 ↗</a>
+    </article>
+   </div>
+   <p class="help-note">手机须能访问订阅地址。局域网地址需要连接同一网络。已订阅聚合课表时，单独订阅会重复显示。</p>
+  </details>`;
+}
+function subscriptions(){
+ return pageHeading('订阅日历','复制地址添加至日历应用，或下载 .ics 文件一次性导入。')+`
+  <div class="subscription-tabs" role="tablist" aria-label="日历订阅方式">
+   ${['ics','caldav'].map(tab=>`<button id="${tab}-tab" role="tab" aria-controls="${tab}-panel" aria-selected="${subscriptionTab===tab}" tabindex="${subscriptionTab===tab?0:-1}" data-subscription-tab="${tab}">${tab==='ics'?'ICS':'CalDAV'} 订阅</button>`).join('')}
+  </div>
+  <section id="ics-panel" role="tabpanel" aria-labelledby="ics-tab" ${subscriptionTab==='ics'?'':'hidden'}>
+   ${icsSubscriptions()}${subscriptionInstructions()}
+   <section id="widget-token-panel" aria-label="小组件 Token 管理" aria-live="polite">${widgetTokenCard()}</section>
+  </section>
+  <section id="caldav-panel" role="tabpanel" aria-labelledby="caldav-tab" ${subscriptionTab==='caldav'?'':'hidden'}>
+   <div class="empty">${icon('clock')}CalDAV 正在开发，可先使用 ICS 订阅。</div>
+  </section>`;
+}
+function maskLink(link){
+ return (link||'').replace(/\/cal\/[^/]+\//,'/cal/••••••••/');
+}
+function icsSubscriptions(){
+ const names={combined:'COMBINED',teaching:'TEACHING',lab:'LABORATORY',exam:'EXAMINATION'};
+ const rows=['combined',...kinds].map(kind=>{
+  const cal=data.calendars[kind];
+  const unit=kind==='exam'?' 场考试 · ':kind==='combined'?' 项安排 · ':' 课次 · ';
+  const link=esc(data.links[kind]);
+  return `<article class="subscription-card">
+    <div><h2 title="${names[kind]}">${kindMark(kind)}${kindNames[kind]}</h2><p>${cal?cal.occurrences+unit+fmt(cal.updated_at,true):'首次同步成功后可用'}</p></div>
+    <div class="private-link">
+     <input type="text" readonly spellcheck="false" data-action="select-link" aria-label="${kindNames[kind]}订阅地址" value="${esc(maskLink(data.links[kind]))}">
+     <button class="icon-button" type="button" data-action="reveal-link" data-kind="${kind}" aria-label="显示${kindNames[kind]}订阅地址" aria-pressed="false" ${link?'':'disabled'}>${icon('eye')}</button>
+    </div>
+    <div class="subscription-actions">
+     <button class="button small ${kind==='combined'?'solid':''}" data-action="copy-link" data-kind="${kind}" ${cal?'':'disabled'}>${icon('copy')}复制地址</button>
+     <a class="button small" ${cal?`href="${link}" download="${kind}.ics"`:'aria-disabled="true"'}>${icon('download')}下载 .ics</a>
+     <button class="text-button" data-action="rotate-link" data-kind="${kind}">更换私密链接</button>
+    </div>
+   </article>`;
+ });
+ return `<div class="subscription-grid">${rows.join('')}</div>
+  <p class="help-note">订阅将读取最近一次同步成功的课表，刷新时间由日历应用决定。持有链接即可查看课表，请妥善保管。</p>`;
+}
 function widgetTokenCard(){
  const status=widgetStatus,disabled=widgetBusy||!status;
- return `<article class="subscription-card widget-token-card"><div><span class="eyebrow">WIDGET / READ ONLY</span><h2>小组件 Token</h2><p>${widgetBusy?'正在处理…':widgetError?esc(widgetError):status?.configured?'已启用 · '+fmt(status.createdAt,true):status?'尚未生成':'正在读取状态…'}</p></div><div><p class="widget-token-description">读取已保存的教学、实验与考试课表，适用于桌面小组件。长期有效，服务重启后可继续使用。</p><div class="subscription-link">/api/widget/v1/timetable?days=3&amp;offset=0</div><div class="subscription-actions"><div><button class="button small primary" data-action="widget-generate" ${disabled?'disabled':''}>${icon('lock')}${status?.configured?'更换 Token':'生成 Token'}</button>${status?.configured?`<button class="button small danger" data-action="widget-revoke" ${widgetBusy?'disabled':''}>撤销 Token</button>`:''}${widgetError?'<button class="button small" data-action="widget-retry">重试</button>':''}</div><small>仅限本账户 · 课表只读</small></div><p class="help-note">Token 只在生成时显示一次，请妥善保存。更换或撤销后，旧 Token 立即失效；日历订阅链接独立保留。</p></div></article>`;
+ return `<article class="subscription-card widget-token-card"><div><h2>小组件 Token</h2><p>${widgetBusy?'正在处理…':widgetError?esc(widgetError):status?.configured?'已启用 · '+fmt(status.createdAt,true):status?'尚未生成':'正在读取状态…'}</p></div><div><p class="widget-token-description">读取教学、实验与考试课表，供桌面小组件使用。长期有效。</p><div class="subscription-link">/api/widget/v1/timetable?days=3&amp;offset=0</div><div class="subscription-actions"><div><button class="button small solid" data-action="widget-generate" ${disabled?'disabled':''}>${icon('lock')}${status?.configured?'更换 Token':'生成 Token'}</button>${status?.configured?`<button class="button small danger" data-action="widget-revoke" ${widgetBusy?'disabled':''}>撤销 Token</button>`:''}${widgetError?'<button class="button small" data-action="widget-retry">重试</button>':''}</div><small>仅限本账户 · 课表只读</small></div><p class="help-note">Token 只在生成时显示一次，请妥善保存。更换或撤销后，旧 Token 立即失效；日历订阅链接独立保留。</p></div></article>`;
 }
 function updateWidgetCard(){const panel=$('#widget-token-panel');if(panel)panel.innerHTML=widgetTokenCard();}
 async function loadWidgetStatus(){
@@ -153,11 +683,17 @@ async function changeWidgetToken(action){
 function clearWidgetSecret(){const secret=$('#widget-token-secret');if(secret){secret.value='';secret.remove();}}
 function logs(){
  const rows=data.logs.filter(r=>logFilter==='all'||r.category===logFilter);
- return pageHeading('A RECORD OF EVERY UPDATE','每一次同步，都有记录。','学校平台的登录与拉取记录独立显示，和日历客户端访问区分开。')+filters(logFilter,'log-filter',[['school','学校平台拉取'],['sync','转换与同步'],['delivery','日历订阅访问'],['all','全部记录']])+`<div class="log-list">${rows.map(r=>`<div class="log-row ${r.level==='error'?'error':''}"><div class="log-time">${fmt(r.created_at)}</div><div class="log-event"><span class="log-dot ${r.level}"></span>${esc(kindNames[r.kind]||r.kind)}</div><div>${esc(r.message)}</div></div>`).join('')||'<div class="empty">'+(logFilter==='school'?'尚未向学校平台发起拉取。手动同步或自动任务开始后，记录会出现在这里。':'这个分类还没有记录。')+'</div>'}</div>`;
+ const tabs=filters(logFilter,'log-filter',[['school','学校拉取'],['sync','转换与同步'],['delivery','订阅访问'],['all','全部']]);
+ return pageHeading('同步记录','学校拉取、日历更新与订阅访问的最近记录。')+tabs+`
+  <div class="log-list">${rows.map(row=>`<div class="log-row ${row.level==='error'?'error':''}">
+    <time>${fmt(row.created_at)}</time>
+    <span class="log-event"><i class="log-dot ${esc(row.level)}"></i>${esc(kindNames[row.kind]||row.kind)}</span>
+    <span>${esc(row.message)}</span>
+   </div>`).join('')||`<div class="empty">${icon('activity')}${logFilter==='school'?'尚未向学校平台发起拉取。':'这个分类还没有记录。'}</div>`}</div>`;
 }
 const platformNames={app:'校园 App',jw:'教务系统',lab:'实验平台'};
 function platformStatus(platform){return ['test','login'].map(action=>{const result=data.platform_checks?.[platform]?.[action];return `<div class="platform-result ${esc(result?.state||'idle')}"><strong>${action==='test'?'课表拉取测试':platform==='app'?'token 获取':'登录验证'}</strong><span>${esc(result?.message||(action==='test'?'尚未测试':platform==='app'?'尚未获取 token':'尚未登录验证'))}</span>${result?`<small>${fmt(result.checked_at)}${result.identity_name?' · '+esc(result.identity_name):''}${result.identity_id?' · '+esc(result.identity_id):''}</small>`:''}</div>`}).join('');}
-function platformControls(){return `<div class="form-section"><h3>三平台连接与登录</h3><p class="field-help">测试完整拉取并校验课表，显示实际课次数；不保存测试凭据、不更新订阅。App 仅用 token 拉取，登录只用于获取 token；教务和实验使用当前填写的账号密码（留空复用已保存值）。</p><div class="platform-list">${['app','jw','lab'].map(platform=>`<section class="platform-card"><div class="platform-heading"><strong>${platformNames[platform]}</strong><span>${platform==='app'?'教学 · App':platform==='jw'?'教学 · 独立密码':'实验 · 统一门户'}</span></div><div class="platform-actions"><button type="button" class="button small" data-action="platform-test" data-platform="${platform}" aria-label="测试${platformNames[platform]}课表拉取">${icon('activity')}测试课表拉取</button><button type="button" class="button small primary" data-action="platform-login" data-platform="${platform}" aria-label="${platform==='app'?'登录校园 App获取token':'登录'+platformNames[platform]}">${icon('lock')}${platform==='app'?'登录获取 token':'登录'}</button></div><div data-platform-status="${platform}" aria-live="polite">${platformStatus(platform)}</div>${platform==='app'?'<p class="field-help">App 登录仅获取 token。测试和同步直接使用 token；缺失或失效不会自动重新登录。获取新 token 可能使手机 App 退出，操作前会再次提示。</p>':''}</section>`).join('')}</div></div>`;}
+function platformControls(){return `<div class="form-section"><h3>平台测试与登录</h3><p class="field-help">测试会拉取课表并显示课次数。教务和实验使用学校账户页填写的凭据，留空时复用已保存值。测试不会保存凭据或更新订阅。</p><div class="platform-list">${['app','jw','lab'].map(platform=>`<section class="platform-card"><div class="platform-heading"><strong>${platformNames[platform]}</strong><span>${platform==='app'?'教学 · App':platform==='jw'?'教学 · 独立密码':'实验 · 统一门户'}</span></div><div class="platform-actions"><button type="button" class="button small" data-action="platform-test" data-platform="${platform}" aria-label="测试${platformNames[platform]}课表拉取">${icon('activity')}测试课表拉取</button><button type="button" class="button small primary" data-action="platform-login" data-platform="${platform}" aria-label="${platform==='app'?'登录校园 App获取token':'登录'+platformNames[platform]}">${icon('lock')}${platform==='app'?'登录获取 token':'登录'}</button></div><div data-platform-status="${platform}" aria-live="polite">${platformStatus(platform)}</div>${platform==='app'?'<p class="field-help">App 登录仅获取 token。测试和同步直接使用 token；缺失或失效不会自动重新登录。获取新 token 可能使手机 App 退出，操作前会再次提示。</p>':''}</section>`).join('')}</div></div>`;}
 function updatePlatformStatuses(){if(page!=='settings'||!data)return;$$('[data-shared-sync-notice]').forEach(el=>el.innerHTML=sharedSyncNotice());$$('[data-shared-jw-notice]').forEach(el=>el.innerHTML=sharedJwSyncNotice());const busy=Object.values(data.platform_checks||{}).some(group=>Object.values(group).some(result=>result.state==='running'))||Object.values(data.states).some(state=>['queued','running'].includes(state.state));$$('[data-platform-status]').forEach(el=>el.innerHTML=platformStatus(el.dataset.platformStatus));$$('[data-action=platform-test],[data-action=platform-login]').forEach(el=>el.disabled=busy);}
 async function platformAction(platform,action,ack=false){const form=$('#settings-form'),values=form?Object.fromEntries(new FormData(form)):{};const body={...schoolFormValues(values),...Object.fromEntries(['student_id','campus_password','jw_password','app_token'].filter(key=>key in values).map(key=>[key,values[key]]))};if(ack)body.ack_app_relogin=true;await api(`/api/platforms/${platform}/${action}`,{method:'POST',body:JSON.stringify(body)});if(action==='login'&&form){['campus_password','jw_password','app_token'].forEach(name=>form.elements[name].value='');}await refresh();updatePlatformStatuses();toast(action==='test'?'正在验证登录并拉取课表':'正在验证学校登录');}
 function sharedSyncEnabled(){
@@ -176,19 +712,128 @@ function schoolSettings(){
  const c=data.settings.config,selected=c.school_profile||'sdut',custom=c.school_custom||{};
  const parameterDefaults={app_exchange_path:'/sys/security/login_sdutapp',app_client_version:'3.2.0',jw_campus_id:'1',lab_cas_entry:'/zxcas'};
  const field=(key,label,placeholder='',note='')=>`<label>${label}<input name="school_custom.${key}" type="${['app_origin','app_h5_base','jw_base','lab_base','sso_base'].includes(key)?'url':'text'}" value="${esc(custom[key]??parameterDefaults[key]??'')}" placeholder="${esc(placeholder)}" maxlength="${key==='name'?80:500}" ${key==='name'?'required':''} autocomplete="off">${note?`<span class="field-help">${note}</span>`:''}</label>`;
- return `<section class="panel school-panel"><div class="section-title"><h2>学校与平台</h2><small>三种接入方式共用这份学校配置</small></div><label class="school-selector">学校<select name="school_profile" id="school-profile"><option value="sdut" ${selected==='sdut'?'selected':''}>山东理工大学</option><option value="custom" ${selected==='custom'?'selected':''}>自定义</option></select></label><p class="panel-description">自定义适用于与现有适配器使用相同协议的平台。同一厂商的不同版本、登录方式或返回格式仍可能需要单独适配。</p><div class="vendor-summary"><span>App：联奕系移动校园 + 兼容课表 H5</span><span>教务：正方新教务系统</span><span>实验：中新天达 ZXTD + 金智 CAS 风格认证</span></div><p class="field-help">App 与实验厂商归属按接口特征识别，须以本校合同或官方说明核实；“同厂商”不等于已验证兼容。只有山东理工大学已完成真实接口验收。</p><fieldset id="custom-school-fields" ${selected==='custom'?'':'hidden disabled'}>${field('name','学校名称','填写你的学校名称')}<div class="custom-platform-grid"><section class="custom-platform"><h3>教学 · 校园 App</h3><p class="field-help">适配 mobileapi_ydxy 登录与当前课表 H5 数据结构。</p><div class="form-stack">${field('app_origin','App 服务地址','https://mcp.example.edu.cn:8080','填写协议、域名及端口，不带接口路径；旧版接口可使用 HTTP。')}${field('app_h5_base','课表 H5 API 基址','https://schedule.example.edu.cn/schedule/api','需要完整 API 前缀，不能填写课表页面网址。')}${field('app_school_id','学校代码','从学校 App 请求中获取')}${field('app_yyid','课表应用编号 YYID','从学校 App 应用列表获取')}${field('app_exchange_path','换取 token 的接口路径','','可按同协议学校实际路径修改，不能带域名。')}${field('app_client_version','客户端版本')}</div></section><section class="custom-platform"><h3>教学 · 教务系统</h3><p class="field-help">正方新教务：RSA 登录、kbList/jcs/zcd 课表接口。</p><div class="form-stack">${field('jw_base','教务系统基址','https://jw.example.edu.cn/jwglxt','保留 /jwglxt 等部署前缀，不带 login_slogin.html。')}${field('jw_campus_id','校区编号','','用于查询节次时间；学期编码在下方单独设置。')}</div></section><section class="custom-platform"><h3>实验 · 统一门户</h3><p class="field-help">ZXTD 签名分页接口 + 当前 AES-CBC CAS 登录表单，仅适配相同接口与签名版本。</p><div class="form-stack">${field('lab_base','实验平台 API 基址','https://lab.example.edu.cn','填写接口站点及部署前缀，不带 /TEACH/# 等页面路由。')}${field('lab_cas_entry','实验 CAS 入口路径')}${field('sso_base','统一认证基址','https://auth.example.edu.cn/authserver','与实验域名分别填写，保留 /authserver 等前缀。')}</div></section></div><details class="school-help clock-editor"><summary>核对本校作息时间</summary><p>目前填入已配置的作息时间；首次自定义沿用山理工参考时间。如本校不同，请修改后保存。每行填写“节次 开始时间 结束时间”，连续节次可写成 11-12 21:05 22:45。教学和实验共用此时间表。</p><label>节次与起止时间<textarea name="period_times" rows="11" spellcheck="false">${esc([...Object.entries(c.periods||{}),...Object.entries(c.period_ranges||{})].map(([key,times])=>key+' '+times.join(' ')).join('\n'))}</textarea></label></details><p class="school-change-note">修改服务地址、学校代码等连接参数后，原学校密码、token、身份与课表会清除，订阅地址也会更换。请重新填写本校凭据，避免把旧学校凭据用于新站点。仅修改显示名称不清除数据。</p><details class="school-help"><summary>参数怎么填</summary><p>只配置要使用的平台即可，未填写的平台会提示未配置，不会访问山东理工大学。地址来自本校已登录页面的网络请求，应用编号与学校代码来自 App 请求；默认接口路径只作参考。测试会使用当前填写的配置，完整拉取但不保存；保存或登录后，定时与手动同步使用各自账户已保存的学校配置。</p></details></fieldset></section>`;
+ return `<section class="panel school-panel"><h2>学校账户</h2><label class="school-selector">学校<select name="school_profile" id="school-profile"><option value="sdut" ${selected==='sdut'?'selected':''}>山东理工大学</option><option value="custom" ${selected==='custom'?'selected':''}>自定义</option></select></label><details class="school-help"><summary>平台兼容性与自定义说明</summary><p class="panel-description">自定义适用于与现有适配器使用相同协议的平台。同一厂商的不同版本、登录方式或返回格式仍可能需要单独适配。</p><div class="vendor-summary"><span>App：联奕系移动校园 + 兼容课表 H5</span><span>教务：正方新教务系统</span><span>实验：中新天达 ZXTD + 金智 CAS 风格认证</span></div><p class="field-help">App 与实验厂商归属按接口特征识别，须以本校合同或官方说明核实；“同厂商”不等于已验证兼容。只有山东理工大学已完成真实接口验收。</p></details><fieldset id="custom-school-fields" ${selected==='custom'?'':'hidden disabled'}>${field('name','学校名称','填写你的学校名称')}<div class="custom-platform-grid"><section class="custom-platform"><h3>教学 · 校园 App</h3><p class="field-help">适配 mobileapi_ydxy 登录与当前课表 H5 数据结构。</p><div class="form-stack">${field('app_origin','App 服务地址','https://mcp.example.edu.cn:8080','填写协议、域名及端口，不带接口路径；旧版接口可使用 HTTP。')}${field('app_h5_base','课表 H5 API 基址','https://schedule.example.edu.cn/schedule/api','需要完整 API 前缀，不能填写课表页面网址。')}${field('app_school_id','学校代码','从学校 App 请求中获取')}${field('app_yyid','课表应用编号 YYID','从学校 App 应用列表获取')}${field('app_exchange_path','换取 token 的接口路径','','可按同协议学校实际路径修改，不能带域名。')}${field('app_client_version','客户端版本')}</div></section><section class="custom-platform"><h3>教学 · 教务系统</h3><p class="field-help">正方新教务：RSA 登录、kbList/jcs/zcd 课表接口。</p><div class="form-stack">${field('jw_base','教务系统基址','https://jw.example.edu.cn/jwglxt','保留 /jwglxt 等部署前缀，不带 login_slogin.html。')}${field('jw_campus_id','校区编号','','用于查询节次时间；学期编码在下方单独设置。')}</div></section><section class="custom-platform"><h3>实验 · 统一门户</h3><p class="field-help">ZXTD 签名分页接口 + 当前 AES-CBC CAS 登录表单，仅适配相同接口与签名版本。</p><div class="form-stack">${field('lab_base','实验平台 API 基址','https://lab.example.edu.cn','填写接口站点及部署前缀，不带 /TEACH/# 等页面路由。')}${field('lab_cas_entry','实验 CAS 入口路径')}${field('sso_base','统一认证基址','https://auth.example.edu.cn/authserver','与实验域名分别填写，保留 /authserver 等前缀。')}</div></section></div><details class="school-help clock-editor"><summary>核对本校作息时间</summary><p>目前填入已配置的作息时间；首次自定义沿用山理工参考时间。如本校不同，请修改后保存。每行填写“节次 开始时间 结束时间”，连续节次可写成 11-12 21:05 22:45。教学和实验共用此时间表。</p><label>节次与起止时间<textarea name="period_times" rows="11" spellcheck="false">${esc([...Object.entries(c.periods||{}),...Object.entries(c.period_ranges||{})].map(([key,times])=>key+' '+times.join(' ')).join('\n'))}</textarea></label></details><p class="school-change-note">修改服务地址、学校代码等连接参数后，原学校密码、token、身份与课表会清除，订阅地址也会更换。请重新填写本校凭据，避免把旧学校凭据用于新站点。仅修改显示名称不清除数据。</p><details class="school-help"><summary>参数怎么填</summary><p>只配置要使用的平台即可，未填写的平台会提示未配置，不会访问山东理工大学。地址来自本校已登录页面的网络请求，应用编号与学校代码来自 App 请求；默认接口路径只作参考。测试会使用当前填写的配置，完整拉取但不保存；保存或登录后，定时与手动同步使用各自账户已保存的学校配置。</p></details></fieldset></section>`;
 }
 function reminderSettings(c){
  const enabled=c.reminder_enabled!==false;
- return `<section class="panel reminder-panel" id="calendar-reminder-settings"><form id="reminder-form"><span class="eyebrow">04 / REMINDERS</span><h2>日历提醒</h2><p class="panel-description">选择是否在上课或考试前提醒，以及提前多久。</p><label class="reminder-toggle" for="reminder-enabled"><span>提前提醒<small id="reminder-status">${enabled?'已开启':'已关闭'}</small></span><input class="reminder-switch" id="reminder-enabled" name="reminder_enabled" type="checkbox" role="switch" aria-controls="reminder-minutes" ${enabled?'checked':''}></label><label for="reminder-minutes">提前时长（分钟）<input id="reminder-minutes" name="reminder_minutes" type="number" min="1" max="10080" step="1" value="${esc(c.reminder_minutes??20)}" ${enabled?'required':'disabled'}><span class="field-help">可设置 1–10080 分钟（最多 7 天）。</span></label><p class="field-help reminder-help">保存后应用于教学、实验、考试及聚合订阅，日历客户端刷新后生效。</p><button type="submit" class="button primary small reminder-save">保存提醒设置</button></form></section>`;
+ return `<section class="panel reminder-panel" id="calendar-reminder-settings"><form id="reminder-form"><h2>日历提醒</h2><p class="panel-description">选择是否在上课或考试前提醒，以及提前多久。</p><label class="reminder-toggle" for="reminder-enabled"><span>提前提醒<small id="reminder-status">${enabled?'已开启':'已关闭'}</small></span><input class="reminder-switch" id="reminder-enabled" name="reminder_enabled" type="checkbox" role="switch" aria-controls="reminder-minutes" ${enabled?'checked':''}></label><label for="reminder-minutes">提前时长（分钟）<input id="reminder-minutes" name="reminder_minutes" type="number" min="1" max="10080" step="1" value="${esc(c.reminder_minutes??20)}" ${enabled?'required':'disabled'}><span class="field-help">可设置 1–10080 分钟（最多 7 天）。</span></label><p class="field-help reminder-help">保存后应用于教学、实验、考试及聚合订阅，日历客户端刷新后生效。</p><button type="submit" class="button primary small reminder-save">保存提醒设置</button></form></section>`;
 }
+const settingSections={school:'学校账户',schedule:'自动同步与学期',platforms:'平台测试',reminders:'日历提醒',security:'账户安全'};
+let settingSection='school';
+function showSettingSection(name){
+ settingSection=name;
+ for(const pane of $$('[data-pane]'))pane.hidden=pane.dataset.pane!==name;
+ for(const tab of $$('[data-setting]'))tab.setAttribute('aria-pressed',tab.dataset.setting===name);
+ $('.settings-save').hidden=!['school','schedule'].includes(name);
+}
+
+function syncPlan(kind){
+ const state=data.states[kind]||{enabled:false,interval_minutes:360};
+ const intervals=new Map([[30,'每 30 分钟'],[60,'每小时'],[360,'每 6 小时'],[720,'每 12 小时'],[1440,'每天']]);
+ if(!intervals.has(state.interval_minutes))intervals.set(state.interval_minutes,'每 '+state.interval_minutes+' 分钟');
+ return `<div class="plan">
+   <label class="check-label">${kindMark(kind)}${kindNames[kind]}
+    <input class="reminder-switch" type="checkbox" role="switch" name="${kind}_enabled" aria-label="${kindNames[kind]}自动同步" ${state.enabled?'checked':''}>
+   </label>
+   <select name="${kind}_interval" aria-label="${kindNames[kind]}更新间隔">
+    ${[...intervals].map(([value,label])=>`<option value="${value}" ${state.interval_minutes===value?'selected':''}>${label}</option>`).join('')}
+   </select>
+   <small>${state.enabled?'下次同步 '+fmt(state.next_run,true):'未开启'}</small>
+  </div>`;
+}
+function scheduleSettings(config){
+ const periods=config.periods;
+ const late=config.period_ranges?.['11-12']||(periods?.[11]&&periods?.[12]?[periods[11][0],periods[12][1]]:[]);
+ return `<section class="panel">
+    <h2>自动同步</h2><p class="panel-description">分别设置向学校拉取课表的间隔。</p>
+    ${kinds.map(syncPlan).join('')}
+    <div data-shared-sync-notice>${sharedSyncNotice()}</div>
+    <div data-shared-jw-notice>${sharedJwSyncNotice()}</div>
+   </section>
+   <section class="panel term">
+    <h2>学期与时间</h2>
+    <div class="field-row">
+     <label>学期<input name="term" value="${esc(config.term)}" pattern="[0-9]{4}-[0-9]{4}-[12]" required></label>
+     <label>教务系统学期编码<input name="jw_semester_code" value="${esc(config.jw_semester_code)}" required></label>
+     <label>第一周星期一<input name="week1_monday" type="date" value="${esc(config.week1_monday)}" required></label>
+     <label>总周数<input name="maxWeekNumber" type="number" min="1" max="53" value="${config.maxWeekNumber}" required></label>
+    </div>
+    <p class="field-help">使用学校实际学期编码。单双周按学校排课生成，第 11–12 节为 ${esc(late.join(' – ')||'未配置')}（北京时间）。</p>
+   </section>`;
+}
+
 function settings(){
- const s=data.settings,c=s.config;
- const plan=kind=>{const st=data.states[kind]||{enabled:false,interval_minutes:360,next_run:null};return `<div class="plan"><div class="plan-heading"><span>${kindNames[kind]}</span><label class="check-label"><input type="checkbox" name="${kind}_enabled" ${st.enabled?'checked':''}>自动同步</label></div><select name="${kind}_interval" aria-label="${kindNames[kind]}更新间隔">${[[30,'每30分钟'],[60,'每小时'],[360,'每6小时'],[720,'每12小时'],[1440,'每天']].map(([v,t])=>`<option value="${v}" ${st.interval_minutes===v?'selected':''}>${t}</option>`).join('')}</select><small>下次向学校拉取：${st.enabled?fmt(st.next_run):'未开启'}</small></div>`;};
- return pageHeading('ACCOUNT & CONNECTIONS','把连接，安放妥当。','学校密码加密保存，用于你授权的同步；管理员界面不回显密码。')+`<form id="settings-form">${schoolSettings()}<div class="settings-grid"><section class="panel"><span class="eyebrow">01 / SCHOOL ACCOUNT</span><h2>学校账户</h2><p class="panel-description">三种方式共用学号。校园 App 与实验平台共用学生服务大厅统一门户密码，教务系统（含教学与考试）使用单独密码。</p><div class="form-stack"><label>学号<input name="student_id" value="${esc(s.student_id)}" autocomplete="off" placeholder="请输入学校学号" required></label><label>App / 学生服务大厅统一门户密码<input name="campus_password" type="password" autocomplete="new-password" placeholder="${s.has_campus_password?'已加密保存，留空保留':'请输入统一门户密码'}"><span class="field-help">用于校园App授权，以及实验平台的学校统一身份认证。</span></label><label>教务系统密码<input name="jw_password" type="password" autocomplete="new-password" placeholder="${s.has_jw_password?'已加密保存，留空保留':'请输入单独的教务系统密码'}"><span class="field-help">用于教务教学课表与考试安排同步。</span></label><label>教学课表来源<select name="mode"><option value="auto" ${s.mode==='auto'?'selected':''}>优先App，token失效时转教务系统</option><option value="app" ${s.mode==='app'?'selected':''}>仅校园App</option><option value="jw" ${s.mode==='jw'?'selected':''}>仅教务系统</option></select></label></div><div class="form-section"><h3>已有 App token（可选）</h3><label>直接复用token<input name="app_token" type="password" autocomplete="off" placeholder="${s.has_app_token?'已有加密token，留空保留':'可粘贴已有token，避免重新登录App'}"></label><p class="field-help">首次授权App需要手动确认，可能使手机App退出。定时更新不会隐式重新登录App。</p></div></section><div class="settings-aside"><section class="panel"><span class="eyebrow">02 / UPDATE RHYTHM</span><h2>自动同步的节奏</h2><p class="panel-description">这是向学校平台拉取数据的时间安排。教务教学与考试同轮同步时会自动复用同一次教务登录。</p>${plan('teaching')}${plan('lab')}${plan('exam')}<div data-shared-sync-notice>${sharedSyncNotice()}</div><div data-shared-jw-notice>${sharedJwSyncNotice()}</div></section><section class="panel"><span class="eyebrow">03 / TERM</span><h2>学期与时间</h2><div class="form-stack"><label>学期<input name="term" value="${esc(c.term)}" pattern="[0-9]{4}-[0-9]{4}-[12]" required></label><div class="field-row"><label>第一周星期一<input name="week1_monday" type="date" value="${esc(c.week1_monday)}" required></label><label>总周数<input name="maxWeekNumber" type="number" min="1" max="53" value="${c.maxWeekNumber}" required></label></div><label>教务系统学期编码<input name="jw_semester_code" value="${esc(c.jw_semester_code)}" required><span class="field-help">本学期已验证为3。其他学期请使用学校实际编码。</span></label></div><div class="times-note">北京时间<br>第11–12节：${esc((c.period_ranges?.['11-12']||(c.periods?.['11']&&c.periods?.['12']?[c.periods['11'][0],c.periods['12'][1]]:[])).join(' – ')||'未配置')}<br>单双周按学校返回的实际排课生成。</div></section></div></div><div class="settings-save"><button type="submit" class="button primary">${icon('check')}保存设置</button><span>密码输入留空会保留已保存值。修改学号或学校连接参数会清除旧凭据、课表并更换订阅链接。</span></div></form>${reminderSettings(c)}<section class="panel platform-panel">${platformControls()}</section><div class="section-title"><h2>站内账户</h2><small>${esc(data.user.username)} / ${data.user.role==='admin'?'管理员':'普通用户'}</small></div><section class="panel"><div class="source-bottom"><span class="muted" style="font-size:11px">站内登录密码与学校密码分别管理。</span><div class="filters">${data.user.role==='user'?`<button class="button small" data-action="setup-recovery">${s.recovery_enabled?'修改密保问题':'设置密保问题'}</button>`:''}<button class="button small" data-action="change-password">修改站内密码</button><button class="button small danger" data-action="clear-credentials">清除学校凭据</button></div></div></section>`;
+ const s=data.settings;
+ const security=s.recovery_enabled?'修改密保问题':'设置密保问题';
+ const compactTitles={school:'账户',schedule:'同步',platforms:'测试',reminders:'提醒',security:'安全'};
+ const sections=Object.entries(settingSections).map(([key,title])=>`<button type="button" data-setting="${key}" aria-label="${title}" aria-pressed="${key===settingSection}">
+   <span class="setting-title">${title}</span><span class="setting-short">${compactTitles[key]}</span>
+  </button>`);
+ const pane=name=>`data-pane="${name}" ${settingSection===name?'':'hidden'}`;
+ return pageHeading('账户与同步')+`<div class="settings-layout">
+   <div class="settings-nav" role="group" aria-label="设置分类">${sections.join('')}</div>
+   <div class="settings-content">
+    <form id="settings-form">
+     <div ${pane('school')}>
+      ${schoolSettings()}
+      <div class="form-stack">
+       <div class="field-row">
+        <label>学号<input name="student_id" value="${esc(s.student_id)}" autocomplete="off" placeholder="请输入学校学号" required></label>
+        <label>教学课表来源<select name="mode">
+         <option value="auto" ${s.mode==='auto'?'selected':''}>App 优先，Token 失效时转教务</option>
+         <option value="app" ${s.mode==='app'?'selected':''}>仅校园 App</option>
+         <option value="jw" ${s.mode==='jw'?'selected':''}>仅教务系统</option>
+        </select></label>
+       </div>
+       <div class="field-row">
+        <label>统一门户密码<input name="campus_password" type="password" autocomplete="new-password" placeholder="${s.has_campus_password?'已加密保存，留空保留':'请输入统一门户密码'}"><span class="field-help">用于校园 App 授权和实验平台登录。</span></label>
+        <label>教务系统密码<input name="jw_password" type="password" autocomplete="new-password" placeholder="${s.has_jw_password?'已加密保存，留空保留':'请输入独立的教务密码'}"><span class="field-help">用于教务教学课表和考试安排同步。</span></label>
+       </div>
+       <label>校园 App Token（可选）<input name="app_token" type="password" autocomplete="off" placeholder="${s.has_app_token?'已加密保存，留空保留':'粘贴已有 Token 可避免重新登录 App'}">
+        <span class="field-help">在“平台测试”中首次授权可能使手机 App 退出。定时更新只复用已有 Token。</span>
+       </label>
+      </div>
+     </div>
+     <div ${pane('schedule')}>${scheduleSettings(s.config)}</div>
+     <div class="settings-save" ${['school','schedule'].includes(settingSection)?'':'hidden'}>
+      <button type="submit" class="button primary">${icon('check')}保存设置</button>
+      <span>同时保存学校账户、自动同步与学期。密码留空会保留已保存值。修改学号或学校连接参数会清除旧凭据、课表并更换订阅链接。</span>
+     </div>
+    </form>
+    <section ${pane('platforms')} class="panel platform-panel">${platformControls()}</section>
+    <div ${pane('reminders')}>${reminderSettings(s.config)}</div>
+    <section ${pane('security')} class="panel security">
+     <h2>站内账户</h2>
+     <p class="panel-description">${esc(data.user.username)} · ${data.user.role==='admin'?'管理员':'普通用户'}。站内密码和学校密码分别管理。</p>
+     <div class="source-bottom">
+      <button class="button" data-action="change-password">修改站内密码</button>
+      ${data.user.role==='user'?`<button class="button" data-action="setup-recovery">${security}</button>`:''}
+      <button class="button danger" data-action="clear-credentials">清除学校凭据</button>
+     </div>
+    </section>
+   </div>
+  </div>`;
 }
-function debug(){return pageHeading('DEBUG','调试。','')+`<section class="panel"><label class="reminder-toggle"><span>在日历订阅访问日志中显示源 IP</span><input id="debug-source-ip" class="reminder-switch" type="checkbox" role="switch" ${data.settings.config.debug_source_ip?'checked':''}></label></section>`;}
-function admin(){return pageHeading('ADMINISTRATION','用户管理。','管理账户权限与可用状态。学校密码不会在这里展示。')+`<div style="overflow:auto"><table class="admin-table"><thead><tr><th>账户</th><th>权限组</th><th>创建日期</th><th>状态</th><th>管理</th></tr></thead><tbody>${adminUsers.map(u=>`<tr><td>${esc(u.username)}<small>${esc(u.student_name||'未同步学校姓名')}</small></td><td><select data-role-user="${u.id}" aria-label="${esc(u.username)}权限组"><option value="user" ${u.role==='user'?'selected':''}>普通用户</option><option value="admin" ${u.role==='admin'?'selected':''}>管理员</option></select></td><td>${fmt(u.created_at,true)}</td><td>${u.disabled?'已停用':'可用'}</td><td><button class="button small ${u.disabled?'':'danger'}" data-action="toggle-user" data-user="${u.id}" data-disabled="${u.disabled?'0':'1'}">${u.disabled?'启用':'停用'}</button></td></tr>`).join('')}</tbody></table></div>`;}
+function debug(){
+ return pageHeading('调试')+`<section class="panel">
+   <label class="reminder-toggle"><span>在日历订阅访问日志中显示源 IP</span><input id="debug-source-ip" class="reminder-switch" type="checkbox" role="switch" ${data.settings.config.debug_source_ip?'checked':''}></label>
+  </section>`;
+}
+function admin(){
+ return pageHeading('用户管理','管理账户权限与可用状态。学校密码不会在这里展示。')+`
+  <table class="admin-table">
+   <thead><tr><th>账户</th><th>权限组</th><th>创建日期</th><th>状态</th><th>管理</th></tr></thead>
+   <tbody>${adminUsers.map(user=>`<tr>
+    <td>${esc(user.username)}<small>${esc(user.student_name||'未同步学校姓名')}</small></td>
+    <td><select data-role-user="${user.id}" aria-label="${esc(user.username)}权限组">
+     <option value="user" ${user.role==='user'?'selected':''}>普通用户</option>
+     <option value="admin" ${user.role==='admin'?'selected':''}>管理员</option>
+    </select></td>
+    <td>${fmt(user.created_at,true)}</td><td>${user.disabled?'已停用':'可用'}</td>
+    <td><button class="button small ${user.disabled?'':'danger'}" data-action="toggle-user" data-user="${user.id}" data-disabled="${user.disabled?'0':'1'}">${user.disabled?'启用':'停用'}</button></td>
+   </tr>`).join('')}</tbody>
+  </table>`;
+}
 function updatePanelContent(){
  const status=updateChecking?'checking':updateState?.status||'unknown';
  const current=updateState?.current_version||bootstrap?.version||'—';
@@ -199,7 +844,7 @@ function updatePanelContent(){
 }
 function refreshAboutUpdatePanel(){const panel=$('#about-update-panel');if(panel)panel.outerHTML=updatePanelContent();}
 function openAboutUpdates(){modal('关于与版本更新',aboutContent());if(!updateState&&!updateChecking)checkUpdates(false);}
-function aboutContent(){return `<section class="panel about-card"><div class="about-identity"><span class="brand-mark" aria-hidden="true"><svg class="brand-symbol" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21c6-2 11-1 16 3 5-4 10-5 16-3v18c-6-2-11-1-16 3-5-4-10-5-16-3Z" fill="currentColor" fill-opacity=".07"/><path d="M24 24v18M12 27c3-.4 5 .1 8 1.7m-8 4.1c3-.4 5 .1 8 1.7m8-5.8c3-1.6 5-2.1 8-1.7m-8 7.5c3-1.6 5-2.1 8-1.7"/><circle cx="24" cy="12" r="4" fill="currentColor" fill-opacity=".16"/><path d="M24 3v2M14.8 7.3l1.6 1.1M33.2 7.3l-1.6-1.1M16 15.5l-1.8.8m17.8-.8 1.8.8"/></svg></span><div><span class="eyebrow">KOMA / ABOUT</span><h2>课间 · KOMA</h2><span class="muted">v${esc(bootstrap?.version||'—')}</span></div></div><p class="about-description">将学校的教学、实验与考试安排整理成日历订阅。自动同步更新，让每天的安排清楚、有序。</p><dl class="about-details"><div><dt>构建日期</dt><dd>${esc(buildDateLabel(bootstrap).replace(/^构建(?:于 |日期：)/,''))}</dd></div><div><dt>开发者</dt><dd>安稳</dd></div><div><dt>GitHub</dt><dd><a class="about-link" href="https://github.com/liuayueeryuan0313" target="_blank" rel="noopener noreferrer">liuayueeryuan0313 <span aria-hidden="true">↗</span></a></dd></div><div><dt>Telegram</dt><dd><a class="about-link" href="https://t.me/aweodev" target="_blank" rel="noopener noreferrer">@aweodev <span aria-hidden="true">↗</span></a></dd></div></dl>${updatePanelContent()}<p class="about-note">非学校官方工具，课程安排以学校公布的信息为准。</p></section>`;}
+function aboutContent(){return `<section class="panel about-card"><div class="about-identity"><span class="brand-mark" aria-hidden="true"><svg class="brand-symbol" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21c6-2 11-1 16 3 5-4 10-5 16-3v18c-6-2-11-1-16 3-5-4-10-5-16-3Z" fill="currentColor" fill-opacity=".07"/><path d="M24 24v18M12 27c3-.4 5 .1 8 1.7m-8 4.1c3-.4 5 .1 8 1.7m8-5.8c3-1.6 5-2.1 8-1.7m-8 7.5c3-1.6 5-2.1 8-1.7"/><circle cx="24" cy="12" r="4" fill="currentColor" fill-opacity=".16"/><path d="M24 3v2M14.8 7.3l1.6 1.1M33.2 7.3l-1.6-1.1M16 15.5l-1.8.8m17.8-.8 1.8.8"/></svg></span><div><span class="eyebrow">关于</span><h2>课间 · KOMA</h2><span class="muted">v${esc(bootstrap?.version||'—')}</span></div></div><p class="about-description">将学校的教学、实验与考试安排整理成日历订阅。自动同步更新，让每天的安排清楚、有序。</p><dl class="about-details"><div><dt>构建日期</dt><dd>${esc(buildDateLabel(bootstrap).replace(/^构建(?:于 |日期：)/,''))}</dd></div><div><dt>开发者</dt><dd>安稳</dd></div><div><dt>GitHub</dt><dd><a class="about-link" href="https://github.com/liuayueeryuan0313" target="_blank" rel="noopener noreferrer">liuayueeryuan0313 <span aria-hidden="true">↗</span></a></dd></div><div><dt>Telegram</dt><dd><a class="about-link" href="https://t.me/aweodev" target="_blank" rel="noopener noreferrer">@aweodev <span aria-hidden="true">↗</span></a></dd></div></dl>${updatePanelContent()}<p class="about-note">非学校官方工具，课程安排以学校公布的信息为准。</p></section>`;}
 function buildDateLabel(info){
  const date=info?.build_date?new Date(info.build_date):null;
  if(!date||!Number.isFinite(date.getTime()))return '构建日期：待构建（开发预览）';
@@ -255,12 +900,49 @@ async function prepareAvatar(input){
   form.dataset.image=image;$('.avatar-preview',form).innerHTML=`<img src="${image}" alt="头像预览">`;save.disabled=false;
  }catch{if(form.isConnected&&form.dataset.selection===selection)error.textContent='图片无法读取，请换一张图片';}
 }
+function toggleSource(button){
+ const details=document.getElementById(button.getAttribute('aria-controls'));
+ details.hidden=!details.hidden;
+ button.setAttribute('aria-expanded',String(!details.hidden));
+}
 function render(){
  if(!data)return;
- $('#account-name').textContent=data.user.student_name||data.user.username;renderAvatar();$('#account-role').textContent=data.user.role==='admin'?'管理员 / ADMIN':'普通用户 / MEMBER';$('#admin-nav').hidden=data.user.role!=='admin';$('#page-label').textContent=labels[page];$$('[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));$('#top-date').textContent=new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'long',day:'numeric',weekday:'short'}).format(new Date());
- $('#content').innerHTML=({overview,timetable,subscriptions,logs,settings,debug,admin}[page]||overview)();enterPage();document.dispatchEvent?.(new Event('koma:render'));
+ renderedDate=today();
+ const adminUser=data.user.role==='admin';
+ if(!adminUser&&page==='admin')page='overview';
+ $('#account-name').textContent=data.user.student_name||data.user.username;
+ $('#account-username').textContent=data.user.username;
+ renderAvatar();
+ $('#account-role').textContent=adminUser?'管理员':'普通用户';
+ $('#admin-nav').hidden=!adminUser;
+ document.title=labels[page]+' · 课间 KOMA';
+ for(const button of $$('header.masthead [data-page]')){
+  if(button.dataset.page===page)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ }
+ const choosingDate=$('.mobile-month')?.getAttribute('aria-expanded')==='true';
+ const openSources=$$('.source-toggle[aria-expanded="true"]').map(button=>button.dataset.scope);
+ $('#content').innerHTML=({overview,timetable,subscriptions,logs,settings,debug,admin}[page]||overview)();
+ if(page==='overview'){
+  drawPaperWheel($('.featured canvas'));
+  if(choosingDate)$('.mobile-month').setAttribute('aria-expanded','true');
+  for(const button of $$('.source-toggle')){
+   if(openSources.includes(button.dataset.scope))toggleSource(button);
+  }
+ }
+ if(page==='settings')updatePlatformStatuses();
+ enterPage();
+ document.dispatchEvent?.(new Event('koma:render'));
 }
-async function navigate(next){page=next;if(next==='admin'){adminUsers=(await api('/api/admin/users')).users;}render();window.scrollTo({top:0,behavior:'instant'});if(next==='subscriptions')await loadWidgetStatus();}
+async function navigate(next){
+ if(next==='admin')adminUsers=(await api('/api/admin/users')).users;
+ if(page==='settings'&&next==='settings')return;
+ if(next==='settings')settingSection='school';
+ page=next;
+ render();
+ window.scrollTo({top:0,behavior:'instant'});
+ if(next==='subscriptions')await loadWidgetStatus();
+}
 function arrangementDetails(row){
  const isExam=row.kind==='exam'||row.activityType==='exam';
  return `<dl class="arrangement-details"><dt>${isExam?'考试':'课程'}</dt><dd>${esc(row.name)}</dd><dt>时间</dt><dd>${esc(row.date)} ${esc(row.startLocal?.slice(11,16))}–${esc(row.endLocal?.slice(11,16))}</dd><dt>${isExam?'考场与座号':'地点'}</dt><dd>${esc(row.location||'未填写')}</dd>${isExam?`${row.examName?`<dt>考试批次</dt><dd>${esc(row.examName)}</dd>`:''}${row.campus?`<dt>校区</dt><dd>${esc(row.campus)}</dd>`:''}${row.examMode?`<dt>考试方式</dt><dd>${esc(row.examMode)}</dd>`:''}`:`<dt>教师</dt><dd>${esc(row.teacher||'未填写')}</dd>${row.projectName?`<dt>实验项目</dt><dd>${esc(row.projectName)}</dd>`:''}`}</dl>`;
@@ -270,23 +952,76 @@ function lessonComparison(row){
  const pending=!!row.conflictFields?.length;
  return `<section class="lesson-comparison ${pending?'pending':''}"><h3>${pending?'学校安排有变更，请核对':'这次课程有手动修改'}</h3>${row.schoolMissing?'<p>学校已取消此安排，或本次同步无法唯一匹配。你的修改暂时保留。</p>':''}<div class="arrangement-grid"><div><strong>学校最新安排</strong>${row.schoolArrangement?arrangementDetails(row.schoolArrangement):'<p>当前无对应安排</p>'}</div><div><strong>你的安排</strong>${arrangementDetails(row)}</div></div><div class="resolution-actions"><button type="button" class="button small" data-action="restore-lesson" data-kind="${row.kind}" data-id="${row.occurrenceId}" data-revision="${row.revision||''}">恢复学校安排</button>${pending?`<button type="button" class="button small primary" data-action="keep-lesson" data-kind="${row.kind}" data-id="${row.occurrenceId}" data-revision="${row.revision||''}">保留我的修改</button>`:''}</div></section>`;
 }
-function lessonEditor(row=null){
+function lessonEditor(row=null,selected=null){
  editingLessonKey=row?row.kind+':'+row.occurrenceId:'new';
- const c=data.settings.config,kind=row?.kind||(kindFilter==='lab'?'lab':kindFilter==='exam'?'exam':'teaching');
+ const c=data.settings.config;
+ const outsideTerm=selected&&(selected<c.week1_monday||selected>=dateISO(shifted(c.week1_monday,c.maxWeekNumber*7)));
+ const defaultKind=selected||kindFilter==='all'?'teaching':kindFilter;
+ const kind=row?.kind||(outsideTerm?'exam':defaultKind);
+ const defaultWeek=selected?weekOf(selected):week;
+ const weekday=selected?(new Date(selected+'T00:00:00Z').getUTCDay()||7):1;
  const options=(max,selected)=>Array.from({length:max},(_,i)=>`<option value="${i+1}" ${Number(selected)===i+1?'selected':''}>${i+1}</option>`).join('');
  const periods=[...new Set([...Object.keys(c.periods||{}),...Object.keys(c.period_ranges||{}).flatMap(range=>range.split('-'))].map(Number))].sort((a,b)=>a-b);
  const periodOptions=selected=>periods.map(n=>`<option value="${n}" ${Number(selected)===n?'selected':''}>第 ${n} 节</option>`).join('');
  const input=(key,label,value='',required=false,type='text')=>`<label>${label}<input name="${key}" type="${type}" value="${esc(value)}" maxlength="200" ${required?'required':''}></label>`;
- const examDate=row?.date||today();
+ const examDate=row?.date||selected||today();
  const examStart=row?.startTime||row?.startLocal?.slice(11,16)||'14:00';
  const examEnd=row?.endTime||row?.endLocal?.slice(11,16)||'15:40';
  const isExam=kind==='exam';
- modal(row?(isExam?'编辑考试安排':'编辑本次课程'):'手动新建课程',`${lessonComparison(row)}<form id="lesson-form" class="form-stack" data-revision="${esc(row?.revision||'')}" data-id="${esc(row?.occurrenceId||'')}" data-kind="${kind}"><p class="field-help">保存后更新课表与 ICS 订阅。本次手动修改会保留，未修改的字段继续跟随学校更新。</p><label>课表类型<select name="kind" ${row?'disabled':''}><option value="teaching" ${kind==='teaching'?'selected':''}>教学</option><option value="lab" ${kind==='lab'?'selected':''}>实验</option><option value="exam" ${kind==='exam'?'selected':''}>考试</option></select></label>${input('name',isExam?'考试名称':'课程名称',row?.name||'',true)}<fieldset id="lesson-period-fields" class="form-fieldset" ${isExam?'hidden disabled':''}><div class="field-row"><label>教学周<select name="week">${options(c.maxWeekNumber,row?.week||week)}</select></label><label>星期<select name="weekday">${Array.from({length:7},(_,i)=>`<option value="${i+1}" ${Number(row?.weekday||1)===i+1?'selected':''}>星期${'一二三四五六日'[i]}</option>`).join('')}</select></label></div><div class="field-row"><label>开始节次<select name="startPeriod">${periodOptions(row?.startPeriod||periods[0])}</select></label><label>结束节次<select name="endPeriod">${periodOptions(row?.endPeriod||periods[1]||periods[0])}</select></label></div>${input('location','地点',row?.location||'')}${input('teacher','教师',row?.teacher||'')}</fieldset><fieldset id="lesson-lab-fields" ${kind==='lab'?'':'hidden disabled'}>${input('courseName','实验所属课程',row?.courseName||'')}${input('projectName','实验项目',row?.projectName||'')}</fieldset><fieldset id="lesson-exam-fields" class="form-fieldset" ${isExam?'':'hidden disabled'}>${input('date','考试日期',examDate,true,'date')}<div class="field-row">${input('startTime','开始时间',examStart,true,'time')}${input('endTime','结束时间',examEnd,true,'time')}</div><div class="field-row">${input('examRoom','考场',row?.examRoom||row?.location||'')}${input('seatNumber','座位号',row?.seatNumber||'')}</div>${input('examName','考试批次',row?.examName||'')}<div class="field-row">${input('campus','校区',row?.campus||'')}${input('examMode','考试方式',row?.examMode||row?.assessmentMode||'')}</div></fieldset><p class="field-help">${isExam?'考试按精确起止时间保存，使用北京时间。':'起止时间按当前学校作息计算，使用北京时间。'}</p><button type="submit" class="button primary">${isExam?'保存考试':'保存课程'}</button></form>`,row?`<button type="button" class="button danger" data-action="delete-lesson" data-kind="${kind}" data-id="${esc(row.occurrenceId)}" data-revision="${esc(row.revision||'')}">${isExam?'删除考试':'删除课程'}</button>`:'',true,row?'lesson-delete-actions':'');
+ const title=row?(isExam?'编辑考试安排':'编辑本次课程'):'手动新建课程或考试';
+ const weekdays=Array.from({length:7},(_,i)=>`<option value="${i+1}" ${Number(row?.weekday||weekday)===i+1?'selected':''}>星期${'一二三四五六日'[i]}</option>`);
+ const remove=row?`<button type="button" class="text-button danger" data-action="delete-lesson" data-kind="${kind}" data-id="${esc(row.occurrenceId)}" data-revision="${esc(row.revision)}">${isExam?'删除考试':'删除课程'}</button>`:'';
+ modal(title,`<form id="lesson-form" class="form-stack" data-revision="${esc(row?.revision)}" data-id="${esc(row?.occurrenceId)}" data-kind="${kind}">
+    ${lessonComparison(row)}
+    <div class="field-row lesson-name">
+     <label>课表类型<select name="kind" ${row?'disabled':''}>
+      ${kinds.map(type=>`<option value="${type}" ${kind===type?'selected':''}>${shortKind[type]}</option>`).join('')}
+     </select></label>
+     <label><span id="lesson-title-label">${isExam?'考试名称':'课程名称'}</span>
+      <input name="name" value="${esc(row?.name)}" maxlength="200" required>
+     </label>
+    </div>
+    <fieldset id="lesson-period-fields" class="form-fieldset" ${isExam?'hidden disabled':''}>
+     <div class="field-row">
+      <label>教学周<select name="week">${options(c.maxWeekNumber,row?.week||defaultWeek)}</select></label>
+      <label>星期<select name="weekday">${weekdays.join('')}</select></label>
+      <label>开始节次<select name="startPeriod">${periodOptions(row?.startPeriod||periods[0])}</select></label>
+      <label>结束节次<select name="endPeriod">${periodOptions(row?.endPeriod||periods[1]||periods[0])}</select></label>
+      ${input('location','地点',row?.location)}
+      ${input('teacher','教师',row?.teacher)}
+     </div>
+    </fieldset>
+    <fieldset id="lesson-lab-fields" ${kind==='lab'?'':'hidden disabled'}>
+     <div class="field-row">
+      ${input('courseName','实验所属课程',row?.courseName)}
+      ${input('projectName','实验项目',row?.projectName)}
+     </div>
+    </fieldset>
+    <fieldset id="lesson-exam-fields" class="form-fieldset" ${isExam?'':'hidden disabled'}>
+     <div class="field-row">
+      ${input('date','考试日期',examDate,true,'date')}
+      ${input('examName','考试批次',row?.examName)}
+      ${input('startTime','开始时间',examStart,true,'time')}
+      ${input('endTime','结束时间',examEnd,true,'time')}
+      ${input('examRoom','考场',row?.examRoom||row?.location)}
+      ${input('seatNumber','座位号',row?.seatNumber)}
+      ${input('campus','校区',row?.campus)}
+      ${input('examMode','考试方式',row?.examMode||row?.assessmentMode)}
+     </div>
+    </fieldset>
+    <p class="field-help"><span id="lesson-time-note">${isExam?'考试按精确起止时间保存，使用北京时间。':'起止时间按当前学校作息计算，使用北京时间。'}</span>保存后更新课表与 ICS 订阅，学校同步时会保留手动修改。</p>
+    <div class="lesson-actions">
+     ${remove}
+     <button type="button" class="button" data-action="close-modal">取消</button>
+     <button type="submit" class="button solid">${isExam?'保存考试':'保存课程'}</button>
+    </div>
+   </form>`);
  $$('.lesson[aria-expanded],.lesson-create[aria-expanded]').forEach(button=>button.setAttribute('aria-expanded',String(button.dataset.action==='new-lesson'?editingLessonKey==='new':editingLessonKey===button.dataset.kind+':'+button.dataset.id)));
 }
 document.addEventListener('close',event=>{
  if(event.target.id!=='modal')return;
  const recoveryForm=$('.recovery-form',$('#modal-content'));if(recoveryForm){recoveryForm.reset();$('#modal-content').innerHTML='';}
+ if($('#modal .toast'))$('#toast').hidden=true;
  editingLessonKey='';
  $$('.lesson[aria-expanded],.lesson-create[aria-expanded]').forEach(button=>button.setAttribute('aria-expanded','false'));
 },true);
@@ -298,7 +1033,7 @@ function recoveryEntries(values){
 function recoverySetup(mode='register'){
  const questions=bootstrap.recovery_questions||[];
  const fields=[0,1].map(index=>`<section class="recovery-question"><span class="recovery-number">0${index+1}</span><div><label>密保问题 ${index+1}<select name="question${index}" required>${questions.map((question,q)=>`<option value="${esc(question.id)}" ${q===index?'selected':''}>${esc(question.label)}</option>`).join('')}</select></label><label>密保答案 ${index+1}<input name="answer${index}" type="password" autocomplete="off" spellcheck="false" minlength="2" maxlength="128" placeholder="填写只有你记得的答案" required></label></div></section>`).join('');
- modal(mode==='register'?'为账户留一把备用钥匙。':'设置密保问题',`<form id="recovery-setup-form" class="form-stack recovery-form" data-mode="${mode}"><p class="panel-description">选择两道不同的问题。找回时需答对两题；请使用不易被别人猜到的答案，不要重复站内密码，并妥善记住。</p>${mode==='settings'?'<label>当前站内密码<input name="current_password" type="password" autocomplete="current-password" required maxlength="256"></label>':''}${fields}<p id="recovery-error" class="form-error" role="alert"></p><button type="submit" class="button primary">${mode==='register'?'保存密保并创建账户':'保存密保'}</button></form>`,mode==='register'?'<button type="button" class="button" data-action="skip-recovery">稍后设置并创建账户</button>':'');
+ modal(mode==='register'?'设置密保问题（可选）':'设置密保问题',`<form id="recovery-setup-form" class="form-stack recovery-form" data-mode="${mode}"><p class="panel-description">选择两道不同的问题。找回时需答对两题；请使用不易被别人猜到的答案，不要重复站内密码，并妥善记住。</p>${mode==='settings'?'<label>当前站内密码<input name="current_password" type="password" autocomplete="current-password" required maxlength="256"></label>':''}${fields}<p id="recovery-error" class="form-error" role="alert"></p><button type="submit" class="button primary">${mode==='register'?'保存密保并创建账户':'保存密保'}</button></form>`,mode==='register'?'<button type="button" class="button" data-action="skip-recovery">稍后设置并创建账户</button>':'');
 }
 async function finishRegistration(recovery=null){
  if(registrationBusy)return;
@@ -316,20 +1051,78 @@ function forgotPassword(){
 }
 function recoveryReset(username,questions){
  const fields=questions.map((question,index)=>`<label>${esc(question.label)}<input type="hidden" name="question${index}" value="${esc(question.id)}"><input name="answer${index}" type="password" autocomplete="off" minlength="2" maxlength="128" required placeholder="请输入密保答案"></label>`).join('');
- modal('回答密保，重新登录。',`<form id="recovery-reset-form" class="form-stack recovery-form"><p class="panel-description">两道答案都需正确。成功后，所有旧登录会话将退出。</p><label>账户名<input name="username" value="${esc(username)}" readonly autocomplete="username"></label>${fields}<div class="recovery-divider"></div><label>新站内密码<input name="new_password" type="password" autocomplete="new-password" minlength="10" maxlength="256" placeholder="至少10个字符" required></label><label>再次输入新密码<input name="confirm_password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required></label><p id="recovery-error" class="form-error" role="alert"></p><button class="button primary" type="submit">验证并重设密码</button><button type="button" class="text-button recovery-back" data-action="forgot-password">返回修改账户名</button></form>`);
+ modal('重设站内密码',`<form id="recovery-reset-form" class="form-stack recovery-form"><p class="panel-description">两道答案都需正确。成功后，所有旧登录会话将退出。</p><label>账户名<input name="username" value="${esc(username)}" readonly autocomplete="username"></label>${fields}<div class="recovery-divider"></div><label>新站内密码<input name="new_password" type="password" autocomplete="new-password" minlength="10" maxlength="256" placeholder="至少10个字符" required></label><label>再次输入新密码<input name="confirm_password" type="password" autocomplete="new-password" minlength="10" maxlength="256" required></label><p id="recovery-error" class="form-error" role="alert"></p><button class="button primary" type="submit">验证并重设密码</button><button type="button" class="text-button recovery-back" data-action="forgot-password">返回修改账户名</button></form>`);
 }
 async function sync(scope,initialize=false){await api('/api/sync',{method:'POST',body:JSON.stringify({scope,initialize_app:initialize,ack_app_relogin:initialize})});toast('已开始向学校平台同步课表');await refresh(true);}
 async function copy(text,message='订阅地址已复制'){if(navigator.clipboard)await navigator.clipboard.writeText(text);else{const field=document.createElement('textarea');field.value=text;document.body.append(field);field.select();document.execCommand('copy');field.remove();}toast(message);}
 document.addEventListener('click',async event=>{
- const target=event.target.closest('[data-action],[data-page],[data-auth],[data-kind-filter],[data-log-filter],[data-subscription-tab]');if(!target)return;
+ const target=event.target.closest('[data-action],[data-page],[data-auth],[data-kind-filter],[data-log-filter],[data-subscription-tab],[data-setting]');
+ const account=$('#account-menu');
+ if(account.open&&!event.target.closest('#account-menu summary'))account.open=false;
+ if(!target)return;
  try{
+  if(target.dataset.setting){
+   showSettingSection(target.dataset.setting);
+   return;
+  }
   if(target.dataset.subscriptionTab){subscriptionTab=target.dataset.subscriptionTab;render();$('#'+subscriptionTab+'-tab').focus();return;}
   if(target.dataset.auth)return setAuthMode(target.dataset.auth);
   if(target.dataset.page)return await navigate(target.dataset.page);
   if(target.dataset.action==='open-about-updates')return openAboutUpdates();
-  if(target.dataset.kindFilter){kindFilter=target.dataset.kindFilter;return render();}
-  if(target.dataset.logFilter){logFilter=target.dataset.logFilter;return render();}
+  if(target.dataset.kindFilter||target.dataset.logFilter){
+   if(target.dataset.kindFilter)kindFilter=target.dataset.kindFilter;
+   else logFilter=target.dataset.logFilter;
+   render();
+   $('.filter[aria-pressed="true"]').focus({preventScroll:true});
+   return;
+  }
   const action=target.dataset.action;
+  if(action==='toggle-source')return toggleSource(target);
+  if(action==='reveal-password')return revealPassword(target.getAttribute('aria-pressed')==='false');
+  if(action==='toggle-month'){
+   target.setAttribute('aria-expanded',target.getAttribute('aria-expanded')!=='true');
+   return;
+  }
+  if(action==='prev-month'||action==='next-month'){
+   const first=(calendarMonth||(agendaDate||today()).slice(0,7))+'-01';
+   calendarMonth=dateISO(shifted(first,action==='prev-month'?-1:31)).slice(0,7);
+   $('#month-calendar').innerHTML=monthCalendar();
+   $('#month-calendar [data-action="'+action+'"]').focus({preventScroll:true});
+   return;
+  }
+  if(action==='agenda-date'){
+   agendaDate=target.dataset.date===today()?'':target.dataset.date;
+   calendarMonth='';
+   showSevenDays=false;
+   $('.mobile-month').setAttribute('aria-expanded','false');
+   render();
+   const trigger=$('.mobile-month');
+   const selected=$('.calendar-date[aria-pressed=true]');
+   (trigger.offsetWidth?trigger:selected).focus({preventScroll:true});
+   enterEffect($('#agenda .agenda'),null,{duration:180});
+   return;
+  }
+  if(action==='agenda-range'){
+   showSevenDays=target.dataset.range==='week';
+   $('#agenda').innerHTML=agenda();
+   $('#agenda [aria-pressed="true"]').focus({preventScroll:true});
+   enterEffect($('#agenda .agenda'),null,{duration:180});
+   return;
+  }
+  if(action==='overlaps'){
+   const overlapping=data.occurrences.filter(row=>row.timeOverlap);
+   return modal('时间重叠',`<section class="agenda with-dates">${agendaRows(overlapping,{dates:true})}</section>`);
+  }
+  if(action==='full-timetable'){
+   kindFilter='all';
+   week=weekOf(agendaDate||today());
+   return await navigate('timetable');
+  }
+  if(action==='sync-settings'){
+   await navigate('settings');
+   if(data.settings.student_id)showSettingSection('schedule');
+   return;
+  }
   if(action==='widget-retry')return await loadWidgetStatus();
   if(action==='widget-copy'){const secret=$('#widget-token-secret');if(secret)return await copy(secret.value,'Token 已复制，请妥善保存');return;}
   if(action==='widget-generate'){
@@ -350,7 +1143,7 @@ document.addEventListener('click',async event=>{
   if(action==='recovery-login'){$('#modal').close();data=null;showAuth();$('#auth-form [name=password]').value='';return;}
   if(action==='check-updates')return await checkUpdates();
   if(action==='view-exams'){kindFilter='exam';return await navigate('timetable');}
-  if(action==='new-lesson')return lessonEditor();
+  if(action==='new-lesson')return lessonEditor(null,page==='overview'?(agendaDate||today()):null);
   if(action==='edit-lesson'){const row=data.occurrences.find(r=>r.kind===target.dataset.kind&&r.occurrenceId===target.dataset.id);if(!row)throw Error('课程已变更，请刷新后再编辑');return lessonEditor(row);}
   if(action==='delete-lesson')return modal('删除这次课程安排？','<p>删除后会从课表和日历订阅中移除，无法撤销。下次学校同步时也会保留这项删除。</p>',`<button type="button" class="button danger" data-action="confirm-delete-lesson" data-kind="${target.dataset.kind}" data-id="${target.dataset.id}" data-revision="${target.dataset.revision}">确认删除</button>`);
   if(action==='confirm-delete-lesson'){
@@ -366,7 +1159,7 @@ document.addEventListener('click',async event=>{
    editingLessonKey='';$('#modal').close();await refresh(true);return toast(action==='keep-lesson'?'已保留你的修改':'已恢复学校安排');
   }
   if(action==='disclaimer')return disclaimer();
-  if(action==='ack-disclaimer'){try{localStorage.setItem('koma.disclaimer.version',bootstrap.disclaimer_version);}catch{}return $('#modal').close();}
+  if(action==='ack-disclaimer')return acknowledgeDisclaimer();
   if(action==='close-modal')return $('#modal').close();
   if(action==='logout'){await api('/api/logout',{method:'POST',body:'{}'});data=null;return showAuth();}
   if(action==='platform-test')return await platformAction(target.dataset.platform,'test');
@@ -379,6 +1172,23 @@ document.addEventListener('click',async event=>{
   if(action==='cat'){target.classList.remove('nod');void target.offsetWidth;target.classList.add('nod');return;}
   if(action==='prev-week'||action==='next-week'){week=Math.min(data.settings.config.maxWeekNumber,Math.max(1,week+(action==='prev-week'?-1:1)));return render();}
   if(action==='current-week'){week=currentWeek();return render();}
+  if(action==='select-link'){
+   const toggle=target.nextElementSibling;
+   if(toggle.getAttribute('aria-pressed')==='false')toggle.click();
+   else target.select();
+   return;
+  }
+  if(action==='reveal-link'){
+   const visible=target.getAttribute('aria-pressed')==='false';
+   const kind=target.dataset.kind;
+   const field=target.previousElementSibling;
+   field.value=visible?data.links[kind]:maskLink(data.links[kind]);
+   target.setAttribute('aria-pressed',String(visible));
+   target.setAttribute('aria-label',(visible?'隐藏':'显示')+kindNames[kind]+'订阅地址');
+   target.innerHTML=icon(visible?'eyeOff':'eye');
+   if(visible)field.select();
+   return;
+  }
   if(action==='copy-link')return await copy(data.links[target.dataset.kind]);
   if(action==='rotate-link')return modal('更换这份订阅链接？','<p>旧链接会立即失效。你需要在日历应用中替换为新链接；课表内容保持。</p>',`<button class="button danger" data-action="confirm-rotate" data-kind="${target.dataset.kind}">更换链接</button>`);
   if(action==='confirm-rotate'){await api('/api/links/'+target.dataset.kind+'/rotate',{method:'POST',body:'{}'});editingLessonKey='';$('#modal').close();await refresh(true);return toast('链接已更换，旧链接已失效');}
@@ -390,12 +1200,45 @@ document.addEventListener('click',async event=>{
   if(action==='toggle-user'){await api('/api/admin/users/'+target.dataset.user,{method:'PATCH',body:JSON.stringify({disabled:target.dataset.disabled==='1'})});return await navigate('admin');}
  }catch(error){toast(error.message,true);}
 });
+document.addEventListener('keydown',event=>{
+ const cell=event.target.closest('.calendar-date');
+ const moves={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7};
+ if(cell&&event.key in moves){
+  event.preventDefault();
+  const date=dateISO(shifted(cell.dataset.date,moves[event.key]));
+  if(!$('.calendar-date[data-date="'+date+'"]')){
+   calendarMonth=date.slice(0,7);
+   $('#month-calendar').innerHTML=monthCalendar();
+  }
+  $('.calendar-date[tabindex="0"]').tabIndex=-1;
+  const next=$('.calendar-date[data-date="'+date+'"]');
+  next.tabIndex=0;
+  next.focus();
+ }
+ if(event.key==='Escape'&&$('#account-menu').open){
+  $('#account-menu').open=false;
+  $('#account-menu summary').focus();
+ }
+});
+document.addEventListener('invalid',event=>{
+ const pane=event.target.closest('#settings-form [data-pane]');
+ if(pane?.hidden)showSettingSection(pane.dataset.pane);
+},true);
 document.addEventListener('change',async event=>{
  const target=event.target;
  try{
   if(target.id==='debug-source-ip'){target.disabled=true;try{await api('/api/debug',{method:'PUT',body:JSON.stringify({show_source_ip:target.checked})});await refresh(true);}finally{target.disabled=false;}return;}
   if(target.form?.id==='avatar-form'&&target.name==='avatar'){await prepareAvatar(target);return;}
-  if(target.form?.id==='lesson-form'&&target.name==='kind'){const labFields=$('#lesson-lab-fields');if(labFields){labFields.hidden=target.value!=='lab';labFields.disabled=target.value!=='lab';}const examFields=$('#lesson-exam-fields');if(examFields){examFields.hidden=target.value!=='exam';examFields.disabled=target.value!=='exam';}const periodFields=$('#lesson-period-fields');if(periodFields){periodFields.hidden=target.value==='exam';periodFields.disabled=target.value==='exam';}return;}
+  if(target.form?.id==='lesson-form'&&target.name==='kind'){const labFields=$('#lesson-lab-fields');if(labFields){labFields.hidden=target.value!=='lab';labFields.disabled=target.value!=='lab';}const examFields=$('#lesson-exam-fields');if(examFields){examFields.hidden=target.value!=='exam';examFields.disabled=target.value!=='exam';}const periodFields=$('#lesson-period-fields');if(periodFields){
+   const exam=target.value==='exam';
+   periodFields.hidden=exam;
+   periodFields.disabled=exam;
+   $('#lesson-title-label').textContent=exam?'考试名称':'课程名称';
+   $('#lesson-form [type=submit]').textContent=exam?'保存考试':'保存课程';
+   $('#lesson-time-note').textContent=exam?'考试按精确起止时间保存，使用北京时间。':'起止时间按当前学校作息计算，使用北京时间。';
+  }
+  return;
+ }
   if(target.id==='reminder-enabled'){const input=$('#reminder-minutes');input.disabled=!target.checked;input.required=target.checked;$('#reminder-status').textContent=target.checked?'已开启':'已关闭';return;}
   if(target.id==='ack-app')$('#confirm-app').disabled=!target.checked;
   if(target.id==='school-profile'){const fields=$('#custom-school-fields');fields.hidden=target.value!=='custom';fields.disabled=target.value!=='custom';return;}
@@ -433,6 +1276,8 @@ document.addEventListener('submit',async event=>{
   }else if(form.id==='lesson-form'){
    const kind=values.kind||form.dataset.kind,id=form.dataset.id;
    const saved=await api('/api/occurrences/'+kind+(id?'/'+id:''),{method:id?'PUT':'POST',body:JSON.stringify({...values,revision:form.dataset.revision})});
+   if(page==='overview'&&saved?.date){agendaDate=saved.date;calendarMonth='';}
+   if(kindFilter!=='all'&&kindFilter!==kind)kindFilter=kind;
    if(kind==='exam'&&saved?.week)week=Math.max(1,Math.min(data.settings.config.maxWeekNumber,Number(saved.week)));
    else if(values.week)week=Number(values.week);
    editingLessonKey='';$('#modal').close();await refresh(true);toast(kind==='exam'?'考试已保存，课表和订阅内容已更新':'课程已保存，课表和订阅内容已更新');
@@ -442,7 +1287,25 @@ document.addEventListener('submit',async event=>{
  }catch(error){if(form.classList.contains('recovery-form')){$('#recovery-error').textContent=error.message;enterEffect($('#recovery-error'),null,{duration:160});}else if(form.id==='auth-form'){$('#auth-error').textContent=error.message;enterEffect(form,[{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:180});}else toast(error.message,true);}
  finally{button.disabled=false;}
 });
-async function boot(){try{bootstrap=await api('/api/bootstrap');renderAppMetadata(bootstrap);renderClientIp(bootstrap);$('#setup-tab').hidden=!bootstrap.setup_required;$$('[data-auth=register]').forEach(el=>el.hidden=!bootstrap.registration_open);try{const session=await api('/api/session');csrf=session.csrf;await refresh(true);showWorkspace();}catch{showAuth();}maybeFirstUseNotice();}catch{ $('#loading').textContent='服务暂时不可用，请稍后刷新。';}}
+async function boot(){
+ try{
+  bootstrap=await api('/api/bootstrap');
+  renderAppMetadata(bootstrap);
+  renderClientIp(bootstrap);
+  try{
+   const session=await api('/api/session');
+   csrf=session.csrf;
+   await refresh(true);
+   showWorkspace();
+  }catch{
+   data=null;
+   showAuth();
+  }
+  maybeFirstUseNotice();
+ }catch{
+  $('#loading').textContent='服务暂时不可用，请稍后刷新。';
+ }
+}
 setInterval(()=>{if(data&&!document.hidden)refresh().catch(()=>{});},4000);
 boot();
 

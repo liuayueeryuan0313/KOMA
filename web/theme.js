@@ -8,6 +8,8 @@
  function apply(){
   root.dataset.theme=mode==='auto'?(system.matches?'dark':'light'):mode;
   root.dataset.themeMode=mode;
+  const themeColor=document.querySelector?.('meta[name="theme-color"]');
+  if(themeColor)themeColor.content=root.dataset.theme==='dark'?'#161717':'#fdfdfc';
   for(const group of document.querySelectorAll('[data-theme-switch]')){
    group.style.setProperty('--theme-index',modes.indexOf(mode));
    for(const button of group.querySelectorAll('[data-theme-mode]')){

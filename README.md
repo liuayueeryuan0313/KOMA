@@ -4,7 +4,7 @@
 
 支持从校园 App、教务系统和实验平台同步课程，在网页中查看课表，并通过 ICS 订阅到手机与电脑日历。
 
-**v0.4.5** · [Docker Hub](https://hub.docker.com/r/aweo/koma) · [使用指南](docs/USAGE.md) · [Apache-2.0](LICENSE)
+**v0.4.6** · [Docker Hub](https://hub.docker.com/r/aweo/koma) · [使用指南](docs/USAGE.md) · [Apache-2.0](LICENSE)
 
 ## 功能
 
@@ -12,13 +12,13 @@
 - **日历订阅**：教学、实验和考试可分别订阅，也可合并到同一个日历。支持单双周、调课与提醒。
 - **教学来源切换**：支持 App 优先、仅 App、仅教务系统；App token 缺失或失效时可转用教务系统。
 - **多用户管理**：每个用户独立保存学校配置、凭据、课表、订阅与日志。
-- **网页查看**：适配桌面和手机，配有纸色、墨绿界面与纸猫动画。
+- **网页查看**：月历联动当天安排，可浏览未来七天和近期考试。支持深浅外观与手机底部导航。
 
 > 已验证山东理工大学；其他学校需符合现有接口协议并自行测试，详见[自定义学校](docs/CUSTOM_SCHOOLS.md)。CalDAV 尚未实现。
 
 ## 界面预览
 
-![我的课间：教学与实验同步状态](docs/images/overview.jpg)
+![日程概览与三份课表同步状态](docs/images/overview.jpg)
 
 ![课表一览：按教学周查看课程](docs/images/timetable.jpg)
 
